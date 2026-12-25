@@ -1,0 +1,11 @@
+#pragma once
+struct CurvaM { int st = 0; float a = 0, b = 0; float hi[32]{}, lo[32]{}; float ev(float t, float r) const; bool nula() const; void hornea(const Curva&, const Curva&); }; struct GradM { int st = 0; Col a, b; Grad hi, lo; Col ev(float t, float r) const; };
+struct DatPS {
+    float dur = 1, vel = 1, rotDir = 0, ang = 0, largo = 0, grosor = 0, dona = 0, dirAz = 0, radio = 0, arco = 360, uFps = 30, uV0 = 0, uV1 = 1, uCic = 1, damp = 0, ruF = 1, tv0 = 0, tv1 = 1, eProp = 1, eMin = .2f; bool bucle = false, pre = false, despierta = false, mundo = false, t3 = false, r3 = false, forma = false, alinea = false, emite = false, mTam = false, tSep = false, mRot = false, rSep = false, mCol = false, mUV = false, mVel = false, vMundo = false, orb = false, mHer = false, mFue = false, fMundo = false, mLim = false, arrT = false, arrV = false, mRui = false, ruA = false, mTV = false, mEst = false, eMuere = true, eTam = true, eCol = true;
+    int escala = 0, maxN = 1000, fTipo = 0, arcoM = 0, uModo = 0, uTiempo = 0, nx = 1, ny = 1, uFila = 0, eModo = 0, eRib = 1; V3 fPos, fEsc{ 1,1,1 }; Q4 fRot; CurvaM retraso, vida, rap, tam, tamY, rot, rotX, rotY, grav, arcoV, rt, rd, tx, ty, rx, ry, rz, uF, uIni, vx, vy, vz, ox, oy, oz, rad, vMod, her, fx, fy, fz, lim, arr, ru, ruS, ruRot, ruPos, tv, eVida, eAn; GradM color, cvida, eCV, eCE;
+    struct Raf { float t; CurvaM n; int cic; float cada, prob; }; std::vector<Raf> raf; struct Sub { SisPart* s; int tipo, prop; float prob; }; std::vector<Sub> sub; std::vector<Sprite*> spr;
+};
+struct PtoE { V3 p; float t; }; struct Part { V3 p, v, vf, ant; float vida, vida0, rot = 0, sig = 1; V2 tam, tf, rxy; Col c, cf; uint32_t sem; std::vector<PtoE> h; };
+struct Suelta { std::vector<PtoE> h; Col c; float tam; uint32_t sem; float vida0; };
+struct Emisor { std::vector<Part> p; std::vector<Suelta> sueltas; float t = 0, ac = 0, acD = 0, espera = 0, reloj = 0; bool toca = false, vivo = false, pausa = false, tienePos = false; V3 pos; uint32_t sem = 0; int vuelta = 0, rafI = 0, rafN = 0; };
+Mx part_matriz(SisPart*); void part_malla(SisPart*, PartR*, const Mx& vista, std::vector<Vert>&, std::vector<uint16_t>&, float maxTam); void part_estelas(SisPart*, PartR*, const Mx& vista, std::vector<Vert>&, std::vector<uint16_t>&);

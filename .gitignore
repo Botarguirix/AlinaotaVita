@@ -1,0 +1,10 @@
+work/
+generado/
+build/
+*.vpk
+__pycache__/
+obj/
+bin/
+.ninja_deps
+.ninja_log
+LOCAL_*

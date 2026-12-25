@@ -1,0 +1,125 @@
+# Hoja de ruta — Alina of the Arena para PS Vita
+
+Leyenda: ✅ visto en la Vita · 🖥️ solo en PC (incluye Vita3K) · ⬜ pendiente
+
+Actualizado: 25-12-2026. **Menú, mapa y primer combate funcionan en la Vita real, en español. Ahora se está afinando para llegar a 60 fps. El juego completo aún no se ha jugado en la consola.**
+
+## Hitos
+| Hito | Qué significa terminarlo | Estado |
+|---|---|---|
+| H0 · Estudio | Saber que es posible y por qué camino | 🖥️ hecho |
+| H1 · Motor y traductor | El código del juego compila y corre fuera de Unity | 🖥️ hecho (606 de 648 funciones del motor) |
+| H2 · Primer combate en la consola | Menú, mapa y un turno en la Vita | ✅ hecho (24-12) |
+| H3 · Fluidez | 60 fps en mapa, combate y menús, a 333/111 | ✅ en menú, dificultad, mapa y combate (25-12). Quedan el cartel del tutorial (52), los cambios de pantalla (44–56) y las pantallas sin medir: tienda, descanso, jefes |
+| H4 · Juego entero en PC y Vita3K | Tutorial, eventos, tienda, jefes, 3 arenas, final, guardar y continuar, idiomas | ⬜ a medias |
+| H5 · Juego entero en la Vita | Una partida completa sin cierres, sonido oído, suspender y volver | ⬜ |
+| H6 · Extras | Táctil, menú MODS con fuentes y tamaño de texto, logros | ⬜ (táctil escrito, sin probar) |
+| H7 · Publicar | Convertidor en PC, icono y LiveArea, repositorio | ⬜ |
+
+## Cómo vamos frente a las reglas de los ports
+| Regla | Estado |
+|---|---|
+| RAM < 381 MiB y VRAM < 112 MiB, anotadas en cada build | ✅ VRAM 69 MiB; quedan 136 MiB de RAM libres |
+| Sonido < 1 ms por cuadro | ✅ 0,31 ms |
+| 60 fps fijos con tiempo real entre cuadros | 🟡 sí en menú, mapa y combate; no en tutorial ni cambios de pantalla |
+| Registro con [CPU-bound] / [GPU-bound] y la causa | ✅ |
+| Carga por núcleo anotada; usar el cuarto núcleo | 🟡 anotada (39/3/1/20 %); el juego va casi en un solo núcleo, que de momento le sobra |
+| Precisión de los sombreadores (lowp/mediump) elegida a propósito | ⬜ todo en mediump |
+| Atajos que se puedan apagar y comparar | ✅ orden de guion `modo` |
+| Menú MODS con las fuentes comunes | ⬜ |
+| Vita3K en carpeta propia; nada del juego en git ni en VPK público | ✅ |
+| Lista de lo visto en la Vita y lo que no | ✅ este archivo |
+| Repositorio git y README | ⬜ **no hay: un fallo del disco o un cambio malo no se puede deshacer** |
+
+## Qué se puede mejorar (por orden)
+1. Comprobar a oído el sonido en la consola.
+2. Crear el repositorio (solo código propio, sin nada del juego).
+3. Jugar una partida completa con los robots y luego a mano.
+4. Arranque: guardar los sombreadores ya compilados (hoy unos 6 s en la Vita).
+5. Tamaño del texto para la pantalla de 5" y táctil.
+
+## Cambios respecto al original
+Ninguno visible. Atajos exactos (25-12): no se pinta lo totalmente transparente ni las cámaras que otra borra a continuación ni la arena cuando el fondo del mapa la tapa; el oscurecido de bordes se guarda en una imagen de 128x72; sombreador corto cuando no hay tinte.
+
+## Decisiones del usuario (24-12-2026)
+- Ruta A aprobada: [VIABILIDAD](VIABILIDAD.md)
+- 60 fps fijos
+- Descargas aprobadas: .NET SDK, ilspycmd, UnityPy y fsb5
+
+## Fase 0 — Estudio
+- 🖥️ Copia legal comprobada: 322 de 322 archivos coinciden con el manifiesto de Steam
+- 🖥️ Motor, código, imágenes y sonido medidos
+- 🖥️ Informe de viabilidad
+
+## Fase 1 — Preparar
+- 🖥️ Vita3K propio en `work/vita3k/` (arranca y ejecuta nuestra prueba)
+- 🖥️ Traductor del código del juego (C# → C++): 15.070 funciones, 0 avisos, compila en PC y para Vita
+- 🖥️ Base del motor: memoria, textos, números, fechas, errores y guardado. 5.644 de 5.644 comprobaciones bien en PC y en Vita3K (5.640 comparadas con el .NET real y las clases del juego; 4 propias)
+- ⬜ Azar igual que Unity: escrito, falta compararlo con el juego original
+- 🖥️ Imágenes: 246 de 246 con contenido (67 MiB). `Ending` pierde calidad: revisarla
+- 🖥️ Sonidos: 185 de 185 (82,6 MiB, 30 minutos)
+- 🖥️ Datos de escenas: 6.075 objetos con código propio leídos exactos, byte a byte. Quedan 42 de sistemas que se sustituyen (mandos, brillo, consola de depuración)
+- 🖥️ Conversor de escenas, animaciones, partículas y letras. `letras.py` añade las letras que Unity dibujaba sobre la marcha (tildes, ñ, ruso, japonés, coreano): diferencia media con las originales 1,5 de 255
+- 🖥️ Motor: hechas 606 de 648 funciones; de las 42 que faltan, las partidas solo han pedido 3 (vibración, liberar degradados, codificación de texto), más 2 de números decimales, sin efecto visible
+- 🖥️ Versión de PC que muestra el juego
+
+## Fase 2 — Primera imagen
+- 🖥️ Menú principal (Vita3K). ⬜ Falta escuchar la música: las pruebas van sin sonido
+- 🖥️ Textos en español con la letra original (Vita3K); la primera vez usa el idioma de la consola
+- 🖥️ Botones y cruceta en menús. ⬜ Táctil: escrito, sin probar
+
+## Fase 3 — Un combate completo
+- 🖥️ Arena, cartas, enemigos y turnos: combates ganados en PC; en Vita3K, visto el primer turno
+- ⬜ Animaciones, partículas y efectos: se ven, falta compararlos con el original
+- ⬜ Mismo resultado que el original con el mismo azar
+- ✅ Primera medida en la Vita (76, PCH-1101): menú, mapa y primer turno, sin cierres. Con 333/111 no llega: ~42 fps en combate, 29–33 en mapa y entrada. El procesador va sobrado (6,5 ms de 16,7); limita el dibujo (GPU)
+- ✅ 25-12: dibujo aligerado (no pinta lo invisible; el oscurecido de bordes se guarda en una imagen de 128x72). Por separado, desde 42,0: solo oscurecido 51,5; solo invisible 46,7; las dos cosas 58,8; sin oscurecido 60,2
+- ✅ 25-12: no se pinta la arena tapada por el mapa (de 12 pantallas a 6; 40 → 60 fps) y sombreador corto sin tinte (combate 58 → 60). Imagen idéntica en PC foto a foto
+- ⬜ Tutorial (52 fps) y cambios de pantalla (44–56)
+- ⬜ Medir a 500/222 (los pone el usuario)
+- Diagnóstico: orden de guion `modo N` (1 pinta lo invisible, 2 oscurecido antiguo, 4 sin oscurecido) y `ordenes` (vuelca cada capa y cuánta pantalla cubre)
+
+## Fase 4 — Juego completo en Vita3K
+- ⬜ Tutorial, eventos, tienda, mejoras y jefes: en PC abren tutorial, tienda, descanso, meditación y mejoras; en una partida el campeón se saltó, no se combatió
+- ⬜ Las tres arenas y el final
+- ⬜ Todas las clases, cartas, objetos y dificultades
+- ⬜ Guardar y continuar
+- 🖥️ Español, inglés, japonés, coreano y ruso vistos en PC. 🖥️ Alemán y chino tradicional vistos en las partidas automáticas. ⬜ Chino simplificado
+- ⬜ Partida completa de principio a fin
+
+- 🖥️ 25-12: seis partidas automáticas de 45.000 cuadros sin cierres ni errores nuevos; pasaron por combate, recompensas, tienda, descanso, meditación, eventos, un campeón vencido, colección, ajustes y créditos. **No llegaron a la segunda ni a la tercera arena ni al final**: hace falta un robot que no abandone la partida
+- ⬜ Los ajustes del juego muestran opciones de PC (resolución, fps) que en la Vita sobran; la pantalla «Mods» original sale vacía y es donde irá el menú MODS
+
+## Fase 5 — Juego completo en la Vita
+- ⬜ Partida completa a los fps elegidos
+- ⬜ Texto legible en la pantalla de 5"
+- ⬜ Sesión larga sin cierres ni pérdida de memoria
+- ⬜ Suspender y reanudar
+
+## Fase 6 — Extras y publicación
+- ⬜ Menú MODS con las fuentes comunes y tamaño de texto
+- ⬜ Logros locales
+- ⬜ Convertidor en PC para que cada uno use su copia
+- ⬜ Icono y LiveArea propios
+
+## Medidas por build
+| Build | Dónde | Relojes | fps | RAM | VRAM | Audio | Núcleos 0/1/2/3 |
+|---|---|---|---|---|---|---|---|
+| Prueba de código 24-12-2026 | Vita3K | 444/222 | no hay juego que medir | 12,8 MB reservados por la memoria del juego | 0 | 0 | sin medir |
+| Combate 24-12-2026 | Vita3K (no mide rendimiento) | 444/222 | sin medir | código y datos 10,5 MB; 40 MiB para vitaGL | imágenes 43 MB (PC: hasta 48) | 0,14–0,28 ms (sin validez en la Vita) | sin medir |
+| Combate 24-12-2026, primer turno en reposo | **Vita 76 real** | 333/111 | **41,9** (mapa/entrada 28,6–33) | 40 MiB para vitaGL (usa 25), quedan 136 de 176 MiB libres fuera de la memoria del juego | 69 MiB | 2,4 % de un núcleo; 4,3 % al entrar (0,41 y 0,71 ms por cuadro a 60 fps) | 30/4/1/16–23 % |
+| Igual, con el sonido aligerado, 24-12-2026 | **Vita 79 real** (PCH-2000) | 333/111 | **42,1** (mapa/entrada 28,5–33) | igual | 69 MiB | 1,84 % de un núcleo; 3,28 % al entrar (0,31 y 0,55 ms por cuadro a 60 fps); peor bloque 1,74 de 21,3 ms | 30/3/1/15–25 % |
+| Igual, 15.000 cuadros seguidos (unos 6 min), 24-12-2026 | Vita 79 real | 333/111 | 41,0 | memoria del juego de 10,2 a 12,8 MB: basura aún sin limpiar, no pérdida (en PC, limpiando en cada medida, fija en 10,3 MB durante 9.000 cuadros). Falta medir cuánto dura una limpieza en la Vita | 69 MiB | 1,84 % de un núcleo | 32/3/1/15–23 % |
+| Igual, 40.000 cuadros seguidos (unos 16 min), 24-12-2026 | Vita 76 real | 333/111 (500/222 no se llegó a poner) | 41,0 sin bajar | memoria del juego de 10,7 a 18,1 MB: sube sin llegar a la primera limpieza automática; sigue sin verse una limpieza en la Vita | 69 MiB | 1,83 % de un núcleo (0,31 ms por cuadro a 60 fps) | 31/3/1/14 % |
+| **Dibujo aligerado**, mismo combate, 25-12-2026 | Vita 75 real (PCH-1101) | 333/111 | **58,8** (antes 42,0 en la misma partida); 8 de 300 cuadros tarde; entrada y mapa 36–46 | libre fuera del juego 136 MiB al arrancar los gráficos | 69 MiB | 1,84 % de un núcleo (0,31 ms por cuadro a 60) | 39/3/1/20 % |
+| Entrada y mapa aligerados, 25-12-2026 | Vita 75 y 76 reales | 333/111 | menú **60**, dificultad 59–60, mapa **60** (antes 40), combate **60** (1–2 de 300 tarde), tutorial 52 | sin cambios | 69 MiB | 0,31 ms | 41/3/1/15 % |
+
+Sonido: se mide en % de un núcleo, porque trabaja a ritmo fijo; dividirlo por los cuadros dibujados lo infla cuando los fps bajan (el «1,49 ms» de la primera medida). Descompresión acelerada el 24-12 (mismo resultado, la mitad de tiempo en PC): en la Vita el sonido completo gasta un 25 % menos.
+
+## Órdenes
+- `tools/traducir.sh -c` traduce · `tools/prueba.sh` prueba en PC · `tools/vita.sh` compila para Vita · `tools/vita3k.ps1` prueba en Vita3K
+- `tools/datos/paquete.py` une los datos en `work/datos.paq`: se copia a `ux0:data/alina/` y el juego lo desempaqueta la primera vez (54 s en la Vita)
+- `pruebas/guiones/medida.txt` como `ux0:data/alina/guion.txt`: entra solo al combate, mide y se cierra; el resultado queda en `registro.txt`
+- `tools/robots.sh "1 2 3 4" 7000` juega solo (`FACIL=9` salta combates, `IDIOMA=34` español)
+- `tools/datos/convierte.py img|son` convierte · después `letras.py` y `empaqueta.py` · `tools/datos/comprueba.py` revisa los datos de escenas
+- El programa de prueba lleva código derivado del juego: no publicarlo.

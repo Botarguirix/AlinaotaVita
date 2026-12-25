@@ -1,0 +1,8 @@
+120 boton X
+240 boton ABA
+260 boton X
+700 boton X
+1100 boton X
+1801 boton X
+1900 boton X
+15000 fin x

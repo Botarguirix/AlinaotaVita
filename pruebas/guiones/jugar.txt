@@ -1,0 +1,10 @@
+120 boton X
+240 boton ABA
+260 boton X
+380 foto work/fotos/b1.bmp
+600 foto work/fotos/b2.bmp
+700 boton X
+800 foto work/fotos/b3.bmp
+1100 foto work/fotos/b4.bmp
+1100 arbol build/arbol.txt
+1101 fin x

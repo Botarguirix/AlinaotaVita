@@ -1,0 +1,10 @@
+120 boton X
+240 boton ABA
+260 boton X
+700 boton X
+1100 boton X
+1801 boton X
+1900 boton X
+2400 foto work/fotos/m1.bmp
+4500 foto work/fotos/m2.bmp
+4501 fin x

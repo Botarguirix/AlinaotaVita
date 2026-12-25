@@ -1,0 +1,6 @@
+60 foto work/fotos/a060.bmp
+240 foto work/fotos/a240.bmp
+240 arbol build/arbol.txt
+600 foto work/fotos/a600.bmp
+601 fin x
+300 ordenes x
