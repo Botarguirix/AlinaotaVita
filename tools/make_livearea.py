@@ -43,8 +43,9 @@ def usuario(o): # imagenes que dio el usuario: fondo 960x544, icono redondo y ho
     S=os.path.join(R,'work/sce_sys_personal'); H=Image.open(os.path.join(o,'fondo.png')).convert('RGB'); L=Image.open(os.path.join(o,'logos.png')).convert('RGBA'); L=L.crop((0,712,L.width,L.height)); L=L.crop(L.getchannel('A').point(lambda v:255 if v>40 else 0).getbbox())
     def pon(im,w,x,y,f): # sombra detras para que se lea sobre cualquier fondo
         l=L.resize((w,L.height*w//L.width),Image.LANCZOS); m=Image.new('L',im.size); m.paste(l.getchannel('A'),(x-l.width//2,y-l.height//2)); m=m.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(f)).point(lambda v:min(255,int(v*1.7))); im.paste((8,4,10),mask=m); im.paste(l,(x-l.width//2,y-l.height//2),l)
-    p=ImageOps.fit(H,(960,544),Image.LANCZOS); pon(p,500,330,350,9); guarda(p,S,'pic0.png'); b=ImageOps.fit(H,(840,500),Image.LANCZOS,centering=(1,.5)); pon(b,360,215,392,8); guarda(b,S,'livearea/contents/bg.png')
-    g=H.crop((560,150,960,376)).resize((280,158),Image.LANCZOS); pon(g,150,82,62,4); guarda(g,S,'livearea/contents/startup.png')
+    p=ImageOps.fit(H,(960,544),Image.LANCZOS); pon(p,500,330,350,9); guarda(p,S,'pic0.png'); b=ImageOps.fit(H,(840,500),Image.LANCZOS,centering=(1,.5)); guarda(b,S,'livearea/contents/bg.png')
+    g=b.crop((280,139,560,297)); pon(g,248,140,60,5); # el boton es solo el logo: detras, el mismo trozo de fondo que tapa
+    guarda(g,S,'livearea/contents/startup.png')
     i=Image.open(os.path.join(o,'icono.png')).convert('RGB'); c=i.convert('L').point(lambda v:255 if v<200 else 0).getbbox() # solo el circulo, llenando la burbuja y sin esquinas blancas
     i=i.crop(c).resize((132,132),Image.LANCZOS).crop((2,2,130,130)); m=Image.new('L',(512,512)); ImageDraw.Draw(m).ellipse([6,6,505,505],fill=255); z=Image.new('RGB',(128,128),NOCHE); z.paste(i,mask=m.resize((128,128),Image.LANCZOS)); guarda(z,S,'icon0.png')
 if __name__=='__main__':

@@ -102,7 +102,7 @@ Ninguno visible. Atajos exactos (25-12): no se pinta lo totalmente transparente 
 - ⬜ Suspender y reanudar
 
 ## Fase 6 — Extras y publicación
-- 🖥️ 25-12: menú MODS con la letra original y las 15 comunes (PC): cambia al momento, se guarda y ningún texto se mueve. Lo que una fuente no trae sigue con la original. ⬜ Las cuatro del sistema de la Vita; ⬜ tamaño de texto; ⬜ verlo en la Vita
+- 🖥️ 25-12: menú MODS con la letra original y las 15 comunes (PC): cambia al momento, se guarda y ningún texto se mueve. Lo que una fuente no trae sigue con la original. 25-12: visto igual en Vita3K, con Ajustes y toque. ⬜ Las cuatro del sistema de la Vita; ⬜ tamaño de texto; ⬜ verlo en la Vita
 - 🖥️ 25-12: logros guardados en `guardado/logros.txt` (PC). ⬜ Pantalla para verlos
 - ⬜ Convertidor en PC para que cada uno use su copia
 - 🖥️ Icono y LiveArea: dibujo propio en `plataforma/sce_sys` (público) y versión con las imágenes que dio el usuario, solo para su copia (`work/`). ⬜ Verlos en la Vita
