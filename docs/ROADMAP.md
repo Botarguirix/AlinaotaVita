@@ -80,13 +80,15 @@ Ninguno visible. Atajos exactos (25-12): no se pinta lo totalmente transparente 
 
 ## Fase 4 — Juego completo en Vita3K
 - ⬜ Tutorial, eventos, tienda, mejoras y jefes: en PC abren tutorial, tienda, descanso, meditación y mejoras; en una partida el campeón se saltó, no se combatió
-- ⬜ Las tres arenas y el final
+- 🖥️ Las tres arenas y el final normal, saltando combates (PC). ⬜ En Vita3K
 - ⬜ Todas las clases, cartas, objetos y dificultades
 - ⬜ Guardar y continuar
 - 🖥️ Español, inglés, japonés, coreano y ruso vistos en PC. 🖥️ Alemán y chino tradicional vistos en las partidas automáticas. ⬜ Chino simplificado
-- ⬜ Partida completa de principio a fin
+- ⬜ Partida completa de principio a fin sin saltar ni ayudas
 
-- 🖥️ 25-12: seis partidas automáticas de 45.000 cuadros sin cierres ni errores nuevos; pasaron por combate, recompensas, tienda, descanso, meditación, eventos, un campeón vencido, colección, ajustes y créditos. **No llegaron a la segunda ni a la tercera arena ni al final**: hace falta un robot que no abandone la partida
+- 🖥️ 25-12: seis partidas automáticas de 45.000 cuadros sin cierres ni errores nuevos; pasaron por combate, recompensas, tienda, descanso, meditación, eventos, un campeón vencido, colección, ajustes y créditos. No pasaron de la primera arena
+- 🖥️ 25-12 (tarde): el robot ya sabe en qué pantalla está y no abandona. **Partida recorrida hasta el final**: tres arenas, «Conquistaste la Arena Real» y Modo Brutal desbloqueado, en dos partidas (semillas 73 y 74), sin cierres. Los combates se saltaron con los interruptores del propio juego
+- 🖥️ 25-12: primer campeón vencido peleando de verdad en dos partidas (91 y 92), con enemigos a 1 de vida y Alina curada. ⬜ Campeones de la segunda y tercera arena; ⬜ jefe final secreto y su escena
 - ⬜ Los ajustes del juego muestran opciones de PC (resolución, fps) que en la Vita sobran; la pantalla «Mods» original sale vacía y es donde irá el menú MODS
 
 ## Fase 5 — Juego completo en la Vita

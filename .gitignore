@@ -8,3 +8,34 @@ bin/
 .ninja_deps
 .ninja_log
 LOCAL_*
+# Datos del juego y material derivado
+/data/
+/decomp/
+/extracted/
+# Binarios, partidas y registros
+*.self
+*.elf
+*.velf
+*.exe
+*.dll
+*.o
+*.a
+*.bin
+*.zip
+*.pak
+*.paq
+*.sav
+*.log
+*.bmp
+*.rgba
+**/sce_sys_personal/
+# Local y credenciales
+tools/local.env
+.env
+.env.*
+*.pem
+*.key
+.claude/
+.vs/
+.vscode/
+*.pyc
