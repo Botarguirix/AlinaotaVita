@@ -117,7 +117,7 @@ Comp* comp(GO* g, int c) { for (Comp* x : g->c) if (x->cls == c) return x; retur
 // --- activar y desactivar
 static std::vector<Guion*> lu[3], porEmpezar; static bool luS[3]; static uint32_t nserie; static void cor_para(Guion*, GO*);
 static void alta(Guion* g) { g->enab = true; static const int q[3] = { M_Update, M_LateUpdate, M_FixedUpdate }; for (int i = 0; i < 3; i++) if (g->ms->f[q[i]] && !(g->serie & (1 << i))) { g->serie |= 1 << i; lu[i].push_back(g); luS[i] = true; } }
-static void enciende(Guion* g) { if (!g->ms || g->muerto || !g->go->enJer) return; if (!g->despierto) { g->despierto = true; msj(g, M_Awake); if (g->muerto) return; } if (g->hab && g->go->enJer && !g->enab) { alta(g); msj(g, M_OnEnable); if (!g->empezado && !(g->serie & 8)) { g->serie |= 8; porEmpezar.push_back(g); } } }
+static void enciende(Guion* g) { if (!g->ms || g->muerto || !g->go->enJer) return; if (!g->despierto) { g->despierto = true; msj(g, M_Awake); if (g->muerto) return; } if (g->hab && g->go->enJer && !g->enab) { alta(g); msj(g, M_OnEnable); msj(g, M_Grupo); /* su grupo pudo cambiar mientras estaba oculto: sin esto CONFIRMAR se quedaba sin responder */ if (!g->empezado && !(g->serie & 8)) { g->serie |= 8; porEmpezar.push_back(g); } } }
 static void apaga(Guion* g) { if (g->enab) { g->enab = false; msj(g, M_OnDisable); } }
 static void marcaJer(GO* g, bool on, std::vector<Comp*>& v) { if (!g->t || g->enJer == on) return; g->enJer = on; for (Comp* c : g->c) v.push_back(c); for (Trans* h : g->t->h) if (h->go && h->go->act) marcaJer(h->go, on, v); }
 static void natActiva(Comp* c, bool on)

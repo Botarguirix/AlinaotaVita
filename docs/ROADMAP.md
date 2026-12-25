@@ -13,7 +13,7 @@ Actualizado: 25-12-2026. **Menú, mapa y primer combate funcionan en la Vita rea
 | H3 · Fluidez | 60 fps en mapa, combate y menús, a 333/111 | ✅ en menú, dificultad, mapa y combate (25-12). Quedan el cartel del tutorial (52), los cambios de pantalla (44–56) y las pantallas sin medir: tienda, descanso, jefes |
 | H4 · Juego entero en PC y Vita3K | Tutorial, eventos, tienda, jefes, 3 arenas, final, guardar y continuar, idiomas | ⬜ a medias |
 | H5 · Juego entero en la Vita | Una partida completa sin cierres, sonido oído, suspender y volver | ⬜ |
-| H6 · Extras | Táctil, menú MODS con fuentes y tamaño de texto, logros | ⬜ (táctil escrito, sin probar) |
+| H6 · Extras | Táctil, menú MODS con fuentes y tamaño de texto, logros | 🖥️ MODS, logros y toque en PC; ⬜ en la Vita |
 | H7 · Publicar | Convertidor en PC, icono y LiveArea | ⬜ |
 
 ## Cómo vamos frente a las reglas de los ports
@@ -26,7 +26,7 @@ Actualizado: 25-12-2026. **Menú, mapa y primer combate funcionan en la Vita rea
 | Carga por núcleo anotada; usar el cuarto núcleo | 🟡 anotada (39/3/1/20 %); el juego va casi en un solo núcleo, que de momento le sobra |
 | Precisión de los sombreadores (lowp/mediump) elegida a propósito | ⬜ todo en mediump |
 | Atajos que se puedan apagar y comparar | ✅ orden de guion `modo` |
-| Menú MODS con las fuentes comunes | ⬜ |
+| Menú MODS con las fuentes comunes | 🖥️ 15 y la original; faltan las del sistema |
 | Vita3K en carpeta propia; nada del juego en git ni en VPK público | ✅ |
 | Lista de lo visto en la Vita y lo que no | ✅ este archivo |
 | Repositorio git y README | ✅ privado en GitHub (AlinaotaVita), solo código propio |
@@ -65,7 +65,7 @@ Ninguno visible. Atajos exactos (25-12): no se pinta lo totalmente transparente 
 ## Fase 2 — Primera imagen
 - 🖥️ Menú principal (Vita3K). ⬜ Falta escuchar la música: las pruebas van sin sonido
 - 🖥️ Textos en español con la letra original (Vita3K); la primera vez usa el idioma de la consola
-- 🖥️ Botones y cruceta en menús. ⬜ Táctil: escrito, sin probar
+- 🖥️ Botones y cruceta en menús. 🖥️ Tocar la pantalla: probado en PC con el puntero (menú, MODS y Ajustes); se perdía siempre el primer toque, arreglado. ⬜ En la Vita
 
 ## Fase 3 — Un combate completo
 - 🖥️ Arena, cartas, enemigos y turnos: combates ganados en PC; en Vita3K, visto el primer turno
@@ -82,14 +82,18 @@ Ninguno visible. Atajos exactos (25-12): no se pinta lo totalmente transparente 
 - ⬜ Tutorial, eventos, tienda, mejoras y jefes: en PC abren tutorial, tienda, descanso, meditación y mejoras; en una partida el campeón se saltó, no se combatió
 - 🖥️ Las tres arenas y el final normal, saltando combates (PC). ⬜ En Vita3K
 - ⬜ Todas las clases, cartas, objetos y dificultades
-- ⬜ Guardar y continuar
+- 🖥️ 25-12: guardar y continuar (PC): mismo mapa, oro y vida. ⬜ En Vita3K
 - 🖥️ Español, inglés, japonés, coreano y ruso vistos en PC. 🖥️ Alemán y chino tradicional vistos en las partidas automáticas. ⬜ Chino simplificado
 - ⬜ Partida completa de principio a fin sin saltar ni ayudas
 
 - 🖥️ 25-12: seis partidas automáticas de 45.000 cuadros sin cierres ni errores nuevos; pasaron por combate, recompensas, tienda, descanso, meditación, eventos, un campeón vencido, colección, ajustes y créditos. No pasaron de la primera arena
 - 🖥️ 25-12 (tarde): el robot ya sabe en qué pantalla está y no abandona. **Partida recorrida hasta el final**: tres arenas, «Conquistaste la Arena Real» y Modo Brutal desbloqueado, en dos partidas (semillas 73 y 74), sin cierres. Los combates se saltaron con los interruptores del propio juego
-- 🖥️ 25-12: primer campeón vencido peleando de verdad en dos partidas (91 y 92), con enemigos a 1 de vida y Alina curada. ⬜ Campeones de la segunda y tercera arena; ⬜ jefe final secreto y su escena
-- ⬜ Los ajustes del juego muestran opciones de PC (resolución, fps) que en la Vita sobran; la pantalla «Mods» original sale vacía y es donde irá el menú MODS
+- 🖥️ 25-12: primer campeón vencido peleando de verdad en dos partidas (91 y 92), con enemigos a 1 de vida y Alina curada. Segundo campeón (la pareja) y tercero (el Bufón) aparecen y pelean bien, pero el robot no los ha vencido: ⬜ ganarles jugando a mano; ⬜ jefe final secreto y su escena
+- 🖥️ 25-12: Ajustes con el modo de consola del propio juego (sin pantalla completa, ratón ni iconos de mando); resolución única 960x544. Los botones de Steam y Discord ya no salen. ⬜ El botón de 30 fps sigue ahí
+
+- 🖥️ 25-12: arreglado un atasco sin salida: en «Elige una carta» el botón CONFIRMAR dejaba de responder a partir de la segunda vez. Tres partidas abriéndola a propósito una y otra vez: siempre se puede salir
+- 🖥️ 25-12: arreglado un cierre que pasaba a veces (la limpieza de memoria leía fuera de la pila)
+- 🖥️ 25-12: Vita3K, partida automática de 15.600 cuadros saltando combates: mapa, meditar, mejorar y clonar cartas bien. De dos intentos, en el primero se cerró el propio emulador (c0000374, a mitad); el segundo terminó. ⬜ Repetir más veces para descartar que sea nuestro
 
 ## Fase 5 — Juego completo en la Vita
 - ⬜ Partida completa a los fps elegidos
@@ -98,10 +102,10 @@ Ninguno visible. Atajos exactos (25-12): no se pinta lo totalmente transparente 
 - ⬜ Suspender y reanudar
 
 ## Fase 6 — Extras y publicación
-- ⬜ Menú MODS con las fuentes comunes y tamaño de texto
-- ⬜ Logros locales
+- 🖥️ 25-12: menú MODS con la letra original y las 15 comunes (PC): cambia al momento, se guarda y ningún texto se mueve. Lo que una fuente no trae sigue con la original. ⬜ Las cuatro del sistema de la Vita; ⬜ tamaño de texto; ⬜ verlo en la Vita
+- 🖥️ 25-12: logros guardados en `guardado/logros.txt` (PC). ⬜ Pantalla para verlos
 - ⬜ Convertidor en PC para que cada uno use su copia
-- ⬜ Icono y LiveArea propios
+- 🖥️ Icono y LiveArea: dibujo propio en `plataforma/sce_sys` (público) y versión con las imágenes que dio el usuario, solo para su copia (`work/`). ⬜ Verlos en la Vita
 
 ## Medidas por build
 | Build | Dónde | Relojes | fps | RAM | VRAM | Audio | Núcleos 0/1/2/3 |

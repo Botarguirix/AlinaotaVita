@@ -66,12 +66,12 @@ int main()
     sceCtrlSetSamplingMode(SCE_CTRL_MODE_ANALOG_WIDE); sceTouchSetSamplingState(SCE_TOUCH_PORT_FRONT, SCE_TOUCH_SAMPLING_STATE_START); sceKernelChangeThreadCpuAffinityMask(sceKernelGetThreadId(), SCE_KERNEL_CPU_MASK_USER_0);
     registro("relojes CPU %d GPU %d bus %d\n", scePowerGetArmClockFrequency(), scePowerGetGpuClockFrequency(), scePowerGetBusClockFrequency());
     if (!desempaca()) { registro("[fin] datos incompletos\n"); sceKernelExitProcess(1); }
-    if (arch_lee(ruta_datos + "/pruebas.txt", t)) { int r = pruebas(&base + 16, ruta_datos + "/ref"); registro("pruebas %d\n", r); sceKernelExitProcess(0); }
+    if (arch_lee(ruta_datos + "/pruebas.txt", t)) { int r = pruebas(&base, ruta_datos + "/ref"); registro("pruebas %d\n", r); sceKernelExitProcess(0); }
     if (arch_lee(ruta_datos + "/guion.txt", t)) guion_lee(t);
     SceKernelFreeMemorySizeInfo m; m.size = sizeof m; sceKernelGetFreeMemorySize(&m); registro("[memoria] libre RAM %d MiB, VRAM %d MiB, continua %d MiB\n", m.size_user >> 20, m.size_cdram >> 20, m.size_phycont >> 20);
     // vitaGL solo se queda con 40 MiB de RAM: reservar mas cuesta arranque y no hace falta
     int q = m.size_user - (40 << 20); vglInitWithCustomThreshold(0, pantW, pantH, q > 0 ? q : 0, 0, m.size_phycont, 0, SCE_GXM_MULTISAMPLE_NONE); sceKernelGetFreeMemorySize(&m); registro("[memoria] tras graficos: RAM %d MiB, VRAM %d MiB\n", m.size_user >> 20, m.size_cdram >> 20);
     // Cerrar el logo de vitaGL antes de crear sombreadores: usa otro contexto grafico y, si se solapan, Vita3K deja de dibujar
     for (int k = 0; k < 3; k++) { glClearColor(0, 0, 0, 1); glClear(GL_COLOR_BUFFER_BIT); glViewport(0, 0, pantW, pantH); vglSwapBuffers(GL_FALSE); }
-    int r = juego(&base + 16, 0); registro("[fin] %d\n", r); sceKernelExitProcess(0); return 0;
+    int r = juego(&base, 0); registro("[fin] %d\n", r); sceKernelExitProcess(0); return 0;
 }

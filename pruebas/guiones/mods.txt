@@ -1,0 +1,33 @@
+280 raton x 110 344
+300 clic izq 110 344
+430 boton ABA
+450 boton ABA
+470 boton ABA
+490 boton X
+510 boton X
+560 foto work/fotos/x1.bmp
+580 boton O
+600 boton O
+700 foto work/fotos/x2.bmp
+705 raton x 935 25
+720 clic izq 935 25
+860 foto work/fotos/x3.bmp
+870 raton x -100 -100
+880 boton ABA
+900 boton ABA
+920 boton ABA
+940 boton ABA
+960 boton ABA
+980 boton ABA
+1000 boton ABA
+1020 boton ABA
+1040 boton ABA
+1100 foto work/fotos/x4.bmp
+1110 boton O
+1250 boton X
+1400 boton X
+1800 boton X
+2100 foto work/fotos/x5.bmp
+2101 boton X
+2400 foto work/fotos/x6.bmp
+2401 fin x

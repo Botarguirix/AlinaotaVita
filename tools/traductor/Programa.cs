@@ -21,14 +21,14 @@ public sealed partial class Gen
     readonly Dictionary<T, List<int>> slots = new(); readonly HashSet<(T, int)> slotSet = new(); readonly Dictionary<TDef, List<M>> ifDecl = new(); readonly List<M> gvm = new(); readonly HashSet<M> ifSet = new();
     readonly Dictionary<string, string> cuerpos = new(); public readonly List<string> strs = new(); readonly Dictionary<string, int> strId = new(); public readonly SortedDictionary<string, string> nativas = new(); int nIf = 1;
     public readonly HashSet<T> conCctor = new(), statics = new(); public readonly Dictionary<string, (byte[] d, int n)> rvas = new(); readonly Dictionary<M, M> porque = new(); M? actual;
-    public readonly List<string> avisos = new();
+    public readonly List<string> avisos = new(); readonly List<string[]> raicesExtra = new();
 
     public Gen(World w, string sustFile, string rtDir, string outDir)
     {
         W = w; rt = rtDir; salida = outDir;
         foreach (var l0 in File.ReadAllLines(sustFile))
         {
-            var l = l0.Split('#')[0].Trim(); if (l == "") continue; var p = l.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries); var q = p[0].Split("::");
+            var l = l0.Split('#')[0].Trim(); if (l == "") continue; var p = l.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries); var q = p[0].Split("::"); if (p[1] == "raiz") { raicesExtra.Add(q); continue; }
             Regex R(string s) => new("^" + Regex.Escape(s).Replace("\\*", ".*") + "$", RegexOptions.Compiled); sust.Add((R(q[0]), R(q[1]), p[1]));
         }
         if (Directory.Exists(rt)) foreach (var f in Directory.GetFiles(rt, "*.cpp", SearchOption.AllDirectories)) foreach (Match m in Regex.Matches(File.ReadAllText(f), @"\bNAT\(.*?,\s*(N_\w+)")) hechas.Add(m.Groups[1].Value);
@@ -148,6 +148,7 @@ public sealed partial class Gen
         foreach (var n in delMotor) { var t = n.StartsWith("UnityEngine.") && !n.StartsWith("UnityEngine.InputSystem") ? TrataTipo(n) : W.Find(n); if (t != null) { Crea(t); if (t.IsVT) Crea(W.Arr(t)); } }
         foreach (var n in "String Object RuntimeType Int32 Single Boolean Double Int64".Split(' ')) Crea(W.Sys(n)); foreach (var n in "GameObject Transform RectTransform Component Behaviour MonoBehaviour ScriptableObject Renderer SpriteRenderer MeshRenderer LineRenderer TrailRenderer ParticleSystemRenderer ParticleSystem Animator Animation AudioSource AudioClip AudioListener Camera Canvas CanvasGroup CanvasRenderer Sprite Texture Texture2D RenderTexture Material Shader Mesh MeshFilter Font TextAsset AnimationClip RuntimeAnimatorController AnimatorOverrideController U2D.SpriteAtlas Playables.PlayableDirector Audio.AudioMixer Audio.AudioMixerGroup Audio.AudioMixerSnapshot BoxCollider2D CircleCollider2D Collider2D Coroutine Light".Split(' ')) { var t = TrataTipo("UnityEngine." + n); if (t != null) Crea(t); }
         foreach (var n in new[] { "Delegate", "Object", "String", "Byte", "Char", "UInt16", "Int32", "Single" }) Crea(W.Arr(W.Sys(n))); Crea(W.Find("System.Text.UTF8Encoding")); Crea(W.Find("System.Globalization.CultureInfo")); LlamaVirtual(W.Inst(W.Sys("Object"), W.Full(W.Sys("Object").Def!).Methods.First(m => m.Name == "ToString"), []));
+        foreach (var z in raicesExtra) { var t = W.Find(z[0]); foreach (var m in W.Full(t.Def!).Methods.Where(y => y.Name == z[1]).ToArray()) Llega(W.Inst(t, m, [])); } // las llama el motor, no el juego
         var ie = W.Find("System.Collections.IEnumerator"); foreach (var m in W.Full(ie.Def!).Methods) if (m.Name is "MoveNext" or "get_Current") LlamaVirtual(W.Inst(ie, m, []));
         var sc = W.FindOrNull("UnityEngine.ISerializationCallbackReceiver", "UnityEngine.CoreModule")!; foreach (var m in W.Full(sc.Def!).Methods) LlamaVirtual(W.Inst(sc, m, []));
         Guion(W.Find("UnityEngine.EventSystems.StandaloneInputModule"));

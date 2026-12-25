@@ -1,4 +1,14 @@
-# tipo::metodo   modo    (nativo = lo da el motor, nulo = no hace nada, error = no debe llegar)
+# tipo::metodo   modo    (raiz = la llama el motor: conservarla, nativo = lo da el motor, nulo = no hace nada, error = no debe llegar)
+Survivor.UISteamWorkshopController::UpdateModItems nativo
+Survivor.UISteamWorkshopView::SetItem raiz
+Survivor.UISteamWorkshopView::FreeUsingItems raiz
+Survivor.UIMainMenuView::SetLanguageCallback nativo
+MWUtil.SteamSocialHelper::IsAchievementAchieved nativo
+MWUtil.SteamSocialHelper::CompleteAchievement nativo
+MWUtil.SteamSocialHelper::ResetAchievements nativo
+MWUtil.ResolutionHelper::GetAdjustResolutionForPixelPerfect nativo
+Survivor.UISteamWorkshopItem::OnToggleClick nativo
+MWUtil.SteamUtilsHelper::IsSteamRunningOnSteamDeck nativo
 System.Runtime.Serialization.SafeSerializationManager::* nulo
 Newtonsoft.Json.JsonSerializerSettings::* nulo
 Newtonsoft.Json.*::* error

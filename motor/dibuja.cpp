@@ -41,9 +41,10 @@ void dibuja_inicia()
 // --- imagenes
 void tex_borra(Textura* t) { if (t->gl) { GLuint g = t->gl; glDeleteTextures(1, &g); t->gl = 0; } t->pedida = false; }
 size_t texMem; bool arch_lee(const std::string&, std::string&);
+void mods_letras(Textura*, uint8_t*, int, int);
 void tex_sube(Textura* t)
 {
-    if (t->pedida) return; t->pedida = true; std::string b; const uint8_t* d = 0; int w = t->w, h = t->h, f = 32; size_t n = 0; if (t->arch >= 0) { std::string a = archs[t->arch].nom; size_t p = a.rfind('.'); if (p != std::string::npos) a = a.substr(0, p); a = ruta_datos + "/img/" + a + "_" + std::to_string(t->pid) + ".tex"; if (!arch_lee(a, b) || b.size() < 20) { registro("[img] falta %s (%s)\n", a.c_str(), t->nom.c_str()); return; } int32_t k[4]; memcpy(k, &b[4], 16); w = k[0]; h = k[1]; f = k[2]; n = k[3]; d = (const uint8_t*)&b[20]; } else if (!t->px.empty()) { d = t->px.data(); f = t->px.size() == (size_t)w * h ? 8 : 32; } else return;
+    if (t->pedida) return; t->pedida = true; std::string b; const uint8_t* d = 0; int w = t->w, h = t->h, f = 32; size_t n = 0; if (t->arch >= 0) { std::string a = archs[t->arch].nom; size_t p = a.rfind('.'); if (p != std::string::npos) a = a.substr(0, p); a = ruta_datos + "/img/" + a + "_" + std::to_string(t->pid) + ".tex"; if (!arch_lee(a, b) || b.size() < 20) { registro("[img] falta %s (%s)\n", a.c_str(), t->nom.c_str()); return; } int32_t k[4]; memcpy(k, &b[4], 16); w = k[0]; h = k[1]; f = k[2]; n = k[3]; d = (const uint8_t*)&b[20]; if (f == 8) mods_letras(t, (uint8_t*)&b[20], w, h); } else if (!t->px.empty()) { d = t->px.data(); f = t->px.size() == (size_t)w * h ? 8 : 32; } else return;
     GLuint g; glGenTextures(1, &g); t->gl = g; glBindTexture(GL_TEXTURE_2D, g);
 #ifndef __vita__
     glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
