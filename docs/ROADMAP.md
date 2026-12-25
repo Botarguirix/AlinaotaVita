@@ -14,7 +14,7 @@ Actualizado: 25-12-2026. **Menú, mapa y primer combate funcionan en la Vita rea
 | H4 · Juego entero en PC y Vita3K | Tutorial, eventos, tienda, jefes, 3 arenas, final, guardar y continuar, idiomas | ⬜ a medias |
 | H5 · Juego entero en la Vita | Una partida completa sin cierres, sonido oído, suspender y volver | ⬜ |
 | H6 · Extras | Táctil, menú MODS con fuentes y tamaño de texto, logros | ⬜ (táctil escrito, sin probar) |
-| H7 · Publicar | Convertidor en PC, icono y LiveArea, repositorio | ⬜ |
+| H7 · Publicar | Convertidor en PC, icono y LiveArea | ⬜ |
 
 ## Cómo vamos frente a las reglas de los ports
 | Regla | Estado |
@@ -29,14 +29,13 @@ Actualizado: 25-12-2026. **Menú, mapa y primer combate funcionan en la Vita rea
 | Menú MODS con las fuentes comunes | ⬜ |
 | Vita3K en carpeta propia; nada del juego en git ni en VPK público | ✅ |
 | Lista de lo visto en la Vita y lo que no | ✅ este archivo |
-| Repositorio git y README | ⬜ **no hay: un fallo del disco o un cambio malo no se puede deshacer** |
+| Repositorio git y README | ✅ privado en GitHub (AlinaotaVita), solo código propio |
 
 ## Qué se puede mejorar (por orden)
 1. Comprobar a oído el sonido en la consola.
-2. Crear el repositorio (solo código propio, sin nada del juego).
-3. Jugar una partida completa con los robots y luego a mano.
-4. Arranque: guardar los sombreadores ya compilados (hoy unos 6 s en la Vita).
-5. Tamaño del texto para la pantalla de 5" y táctil.
+2. Jugar una partida completa con los robots y luego a mano.
+3. Arranque: guardar los sombreadores ya compilados (hoy unos 6 s en la Vita).
+4. Tamaño del texto para la pantalla de 5" y táctil.
 
 ## Cambios respecto al original
 Ninguno visible. Atajos exactos (25-12): no se pinta lo totalmente transparente ni las cámaras que otra borra a continuación ni la arena cuando el fondo del mapa la tapa; el oscurecido de bordes se guarda en una imagen de 128x72; sombreador corto cuando no hay tinte.
