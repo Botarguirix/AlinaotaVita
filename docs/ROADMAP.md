@@ -82,7 +82,7 @@ Ninguno visible. Atajos exactos (25-12): no se pinta lo totalmente transparente 
 - ⬜ Tutorial, eventos, tienda, mejoras y jefes: en PC abren tutorial, tienda, descanso, meditación y mejoras; en una partida el campeón se saltó, no se combatió
 - 🖥️ Las tres arenas y el final normal, saltando combates (PC). ⬜ En Vita3K
 - ⬜ Todas las clases, cartas, objetos y dificultades
-- 🖥️ 25-12: guardar y continuar (PC): mismo mapa, oro y vida. ⬜ En Vita3K
+- 🖥️ 25-12: guardar y continuar (PC y Vita3K): mismo mapa, vida y peleas ganadas. El juego guarda al completar cada casilla, no antes de la primera
 - 🖥️ Español, inglés, japonés, coreano y ruso vistos en PC. 🖥️ Alemán y chino tradicional vistos en las partidas automáticas. ⬜ Chino simplificado
 - ⬜ Partida completa de principio a fin sin saltar ni ayudas
 
