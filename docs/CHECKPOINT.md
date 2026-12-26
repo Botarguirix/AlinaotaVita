@@ -1,7 +1,7 @@
 # Checkpoint
 
 - **Fecha:** 25-12-2026, noche.
-- **Versión buena:** `build/vita/alina_prueba.vpk` (portada nueva, sin instalar todavía). En la Vita 76 está la anterior (con MODS): mapa 60 fps, combate 60 con bajadas a 44–57 (333/111).
+- **Versión buena:** `build/vita/alina_prueba.vpk` (portada nueva), instalada en la Vita 76 (puede pedir reiniciar la consola para verse). Última medida allí, con la versión anterior: mapa 60 fps, combate 60 con bajadas a 44–57 (333/111).
 - **A medias:** nada.
 
 ## Siguientes pasos
