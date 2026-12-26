@@ -17,6 +17,9 @@ Steamworks.*::* nulo
 UnityEngine.TouchScreenKeyboard::* nulo
 UnityEngine.InputSystem.*::* nativo
 UnityEngine.Rendering.PostProcessing.*::* nulo
+# el rugido del jefe usa un filtro de imagen que no existe aqui y cortaba la entrada del jefe final
+Survivor.RoarEffectController::Play nativo
+Survivor.RoarEffectController::Stop nativo
 IngameDebugConsole.*::* nulo
 # --- guardado y archivos
 MWUtil.JsonDotNetLinker::*Object nativo

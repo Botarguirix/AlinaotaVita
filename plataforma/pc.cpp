@@ -12,7 +12,7 @@ GLF(X)
 #undef X
 extern std::string ruta_datos, ruta_guardado; static SDL_Window* v; static SDL_GameController* mando; extern bool salir, son_calla; static float rue; static bool cerrado;
 int pruebas(void*, const std::string&);
-static void captura(const std::string& n) { std::vector<uint8_t> p(pantW * pantH * 4); glPixelStorei(GL_PACK_ALIGNMENT, 1); glReadPixels(0, 0, pantW, pantH, GL_BGRA, GL_UNSIGNED_BYTE, p.data()); SDL_Surface* s = SDL_CreateRGBSurface(0, pantW, pantH, 24, 0xFF0000, 0xFF00, 0xFF, 0); for (int y = 0; y < pantH; y++) { uint8_t* d = (uint8_t*)s->pixels + y * s->pitch; const uint8_t* o = &p[(pantH - 1 - y) * pantW * 4]; for (int x = 0; x < pantW; x++) memcpy(d + x * 3, o + x * 4, 3); } SDL_SaveBMP(s, n.c_str()); SDL_FreeSurface(s); }
+void captura(const std::string& n) { std::vector<uint8_t> p(pantW * pantH * 4); glPixelStorei(GL_PACK_ALIGNMENT, 1); glReadPixels(0, 0, pantW, pantH, GL_BGRA, GL_UNSIGNED_BYTE, p.data()); SDL_Surface* s = SDL_CreateRGBSurface(0, pantW, pantH, 24, 0xFF0000, 0xFF00, 0xFF, 0); for (int y = 0; y < pantH; y++) { uint8_t* d = (uint8_t*)s->pixels + y * s->pitch; const uint8_t* o = &p[(pantH - 1 - y) * pantW * 4]; for (int x = 0; x < pantW; x++) memcpy(d + x * 3, o + x * 4, 3); } SDL_SaveBMP(s, n.c_str()); SDL_FreeSurface(s); }
 bool arch_lee(const std::string&, std::string&);
 void entrada_lee(EstEnt& e)
 {

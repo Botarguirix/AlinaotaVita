@@ -32,7 +32,7 @@ void entrada_lee(EstEnt& e)
     SceTouchData t; memset(&t, 0, sizeof t); sceTouchPeek(SCE_TOUCH_PORT_FRONT, &t, 1); static int quieto = 99; static uint8_t rb; if (t.reportNum > 0) { float x = t.report[0].x * .5f, y = t.report[0].y * .5f; e.raton = { x, pantH - y }; if (quieto > 0) { quieto = 0; rb = 0; } else rb = t.reportNum > 1 || rb == 2 ? 2 : 1; } else { rb = 0; if (++quieto == 6) e.raton = { -100, -100 }; } e.rb = rb;
 }
 static int hiloSon(SceSize, void*) { int p = sceAudioOutOpenPort(SCE_AUDIO_OUT_PORT_TYPE_BGM, 1024, 48000, SCE_AUDIO_OUT_MODE_STEREO); if (p < 0) { registro("[sonido] puerto %x\n", p); return 0; } static int16_t b[2][2048] __attribute__((aligned(64))); for (int i = 0;; i ^= 1) { son_mezcla(b[i], 1024); sceAudioOutOutput(p, b[i]); } }
-static void captura(const std::string& n) { std::vector<uint8_t> p(pantW * pantH * 4); glReadPixels(0, 0, pantW, pantH, GL_RGBA, GL_UNSIGNED_BYTE, p.data()); SceUID f = sceIoOpen(n.c_str(), SCE_O_WRONLY | SCE_O_CREAT | SCE_O_TRUNC, 0777); if (f >= 0) { sceIoWrite(f, p.data(), p.size()); sceIoClose(f); } }
+void captura(const std::string& n) { std::vector<uint8_t> p(pantW * pantH * 4); glReadPixels(0, 0, pantW, pantH, GL_RGBA, GL_UNSIGNED_BYTE, p.data()); SceUID f = sceIoOpen(n.c_str(), SCE_O_WRONLY | SCE_O_CREAT | SCE_O_TRUNC, 0777); if (f >= 0) { sceIoWrite(f, p.data(), p.size()); sceIoClose(f); } }
 void plat_sonido() { SceUID h = sceKernelCreateThread("sonido", hiloSon, 64, 0x10000, 0, SCE_KERNEL_CPU_MASK_USER_1, 0); if (h >= 0) sceKernelStartThread(h, 0, 0); }
 // Carga de cada nucleo y memoria grafica desde la medida anterior
 void plat_medida()

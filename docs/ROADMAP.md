@@ -11,9 +11,9 @@ Actualizado: 25-12-2026. **Menú, mapa y primer combate funcionan en la Vita rea
 | H1 · Motor y traductor | El código del juego compila y corre fuera de Unity | 🖥️ hecho (606 de 648 funciones del motor) |
 | H2 · Primer combate en la consola | Menú, mapa y un turno en la Vita | ✅ hecho (24-12) |
 | H3 · Fluidez | 60 fps en mapa, combate y menús, a 333/111 | ✅ en menú, dificultad, mapa y combate (25-12). Quedan el cartel del tutorial (52), los cambios de pantalla (44–56) y las pantallas sin medir: tienda, descanso, jefes |
-| H4 · Juego entero en PC y Vita3K | Tutorial, eventos, tienda, jefes, 3 arenas, final, guardar y continuar, idiomas | 🖥️ recorrido hasta el final y guardar/continuar; ⬜ ganar a todos los campeones peleando, jefe secreto, todas las clases |
+| H4 · Juego entero en PC y Vita3K | Tutorial, eventos, tienda, jefes, 3 arenas, final, guardar y continuar, idiomas | 🖥️ recorrido hasta el final, guardar/continuar, los tres campeones y el jefe secreto vencidos peleando (PC); ⬜ todas las clases |
 | H5 · Juego entero en la Vita | Una partida completa sin cierres, sonido oído, suspender y volver | ⬜ |
-| H6 · Extras | Táctil, menú MODS con fuentes y tamaño de texto, logros | ✅ MODS visto en la Vita; 🖥️ logros y toque; ⬜ toque con el dedo |
+| H6 · Extras | Táctil, menú MODS con fuentes y tamaño de texto, logros | ✅ MODS visto en la Vita; 🖥️ logros en MODS y toque; ⬜ toque con el dedo, tamaño de texto (en espera de que el usuario diga si se lee bien) |
 | H7 · Publicar | Convertidor en PC, icono y LiveArea | ⬜ |
 
 ## Cómo vamos frente a las reglas de los ports
@@ -88,8 +88,9 @@ Ninguno visible. Atajos exactos (25-12): no se pinta lo totalmente transparente 
 
 - 🖥️ 25-12: seis partidas automáticas de 45.000 cuadros sin cierres ni errores nuevos; pasaron por combate, recompensas, tienda, descanso, meditación, eventos, un campeón vencido, colección, ajustes y créditos. No pasaron de la primera arena
 - 🖥️ 25-12 (tarde): el robot ya sabe en qué pantalla está y no abandona. **Partida recorrida hasta el final**: tres arenas, «Conquistaste la Arena Real» y Modo Brutal desbloqueado, en dos partidas (semillas 73 y 74), sin cierres. Los combates se saltaron con los interruptores del propio juego
-- 🖥️ 25-12: primer campeón vencido peleando de verdad en dos partidas (91 y 92), con enemigos a 1 de vida y Alina curada. Segundo campeón (la pareja) y tercero (el Bufón) aparecen y pelean bien, pero el robot no los ha vencido: ⬜ ganarles jugando a mano; ⬜ jefe final secreto y su escena
-- 🖥️ 25-12: Ajustes con el modo de consola del propio juego (sin pantalla completa, ratón ni iconos de mando); resolución única 960x544. Los botones de Steam y Discord ya no salen. ⬜ El botón de 30 fps sigue ahí
+- 🖥️ 25-12: los tres campeones vencidos peleando de verdad (enemigos a 1 de vida y Alina curada). Jefe final secreto: aparece, pelea por turnos y cae (4 de 8 partidas; en las otras el robot no lo remató). Para probarlo el robot le da a Alina la entrada que se consigue jugando
+- 🖥️ 25-12: arreglado un fallo que cortaba la entrada del jefe secreto (el rugido usaba un filtro de imagen que el port no tiene): ahora el rugido solo lanza las partículas. ⬜ Verlo en la Vita
+- 🖥️ 25-12: Ajustes con el modo de consola del propio juego (sin pantalla completa, ratón ni iconos de mando); resolución única 960x544. Los botones de Steam y Discord ya no salen. ✅ PC: el selector de 30 fps ya no sale
 
 - 🖥️ 25-12: arreglado un atasco sin salida: en «Elige una carta» el botón CONFIRMAR dejaba de responder a partir de la segunda vez. Tres partidas abriéndola a propósito una y otra vez: siempre se puede salir
 - 🖥️ 25-12: arreglado un cierre que pasaba a veces (la limpieza de memoria leía fuera de la pila)
@@ -103,7 +104,7 @@ Ninguno visible. Atajos exactos (25-12): no se pinta lo totalmente transparente 
 
 ## Fase 6 — Extras y publicación
 - 🖥️ 25-12: menú MODS con la letra original y las 15 comunes (PC): cambia al momento, se guarda y ningún texto se mueve. Lo que una fuente no trae sigue con la original. 25-12: visto igual en Vita3K, con Ajustes y toque. ✅ Visto en la Vita 76 (se elige la letra y cambia todo). ⬜ Las cuatro del sistema de la Vita; ⬜ tamaño de texto
-- 🖥️ 25-12: logros guardados en `guardado/logros.txt` (PC). ⬜ Pantalla para verlos
+- 🖥️ 25-12: logros guardados en `guardado/logros.txt` (PC). 🖥️ Se ven al final del menú MODS (PC y Vita3K)
 - ⬜ Convertidor en PC para que cada uno use su copia
 - 🖥️ Icono y LiveArea con las imágenes del usuario (`plataforma/arte` → `plataforma/sce_sys`); el 25-12 el usuario decidió que las imágenes sí se suben al repositorio. Botón de inicio con el borde difuminado. ⬜ Verlos en la Vita
 
@@ -119,6 +120,7 @@ Ninguno visible. Atajos exactos (25-12): no se pinta lo totalmente transparente 
 | **Dibujo aligerado**, mismo combate, 25-12-2026 | Vita 75 real (PCH-1101) | 333/111 | **58,8** (antes 42,0 en la misma partida); 8 de 300 cuadros tarde; entrada y mapa 36–46 | libre fuera del juego 136 MiB al arrancar los gráficos | 69 MiB | 1,84 % de un núcleo (0,31 ms por cuadro a 60) | 39/3/1/20 % |
 | Entrada y mapa aligerados, 25-12-2026 | Vita 75 y 76 reales | 333/111 | menú **60**, dificultad 59–60, mapa **60** (antes 40), combate **60** (1–2 de 300 tarde), tutorial 52 | sin cambios | 69 MiB | 0,31 ms | 41/3/1/15 % |
 | Versión con MODS, menús, mapa y combate, 25-12-2026 | Vita 76 real | 333/111 | menú y mapa **60**, combate **60** con bajadas cortas a 44–57 en cambios de pantalla y animaciones | 136 MiB libres fuera del juego al arrancar los gráficos | 70 MiB | 0,31 ms | 49/3/1/18 % |
+| Logros y arreglo del jefe, combate, 25-12-2026 | Vita 79 real | 333/111 | **58** de media (unos 20 cuadros tarde de cada 300, pico 35 ms; causa sin localizar), bajadas cortas a 48–50 | memoria del juego 15 MB; imágenes 44 MB; VRAM 70 MiB; sonido 0,3–0,9 ms; núcleos 48–65/3–7/1/15–25 % |
 
 Sonido: se mide en % de un núcleo, porque trabaja a ritmo fijo; dividirlo por los cuadros dibujados lo infla cuando los fps bajan (el «1,49 ms» de la primera medida). Descompresión acelerada el 24-12 (mismo resultado, la mitad de tiempo en PC): en la Vita el sonido completo gasta un 25 % menos.
 
