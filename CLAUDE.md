@@ -1,7 +1,7 @@
 # AlinaoftheArenaVita — reglas del proyecto
 
 **Leer primero:** [reglas básicas de todos los ports](../_VitaComun/conocimiento/20_REGLAS_BASICAS.md) y su [índice](../_VitaComun/conocimiento/00_INDICE.md).
-Estado: [docs/ROADMAP.md](docs/ROADMAP.md) · Números: [docs/VIABILIDAD.md](docs/VIABILIDAD.md)
+Retomar: [docs/CHECKPOINT.md](docs/CHECKPOINT.md) · Estado: [docs/ROADMAP.md](docs/ROADMAP.md) · Números: [docs/VIABILIDAD.md](docs/VIABILIDAD.md)
 
 ## Trato con el usuario
 - En español y sin tecnicismos. El usuario dice qué quiere y qué ve; la IA hace la ingeniería.
@@ -14,7 +14,7 @@ Estado: [docs/ROADMAP.md](docs/ROADMAP.md) · Números: [docs/VIABILIDAD.md](doc
 - **Vita3K siempre en carpeta propia:** `work/vita3k/` (emulador, `fs` y configuración). No usar ni modificar la de otro proyecto.
 - Vita3K comprueba que el juego se comporta bien; **no mide rendimiento**. Nada «funciona» hasta verlo en la Vita.
 - La carpeta del juego en Steam es de solo lectura. Las pruebas usan una copia en `work/`.
-- Todo lo del juego y lo generado a partir de él (también su código traducido) va en `work/` o `generado/`: nunca en git ni en un VPK público.
+- Todo lo del juego y lo generado a partir de él (también su código traducido) va en `work/` o `generado/`: nunca en git ni en un VPK público. Excepción (usuario, 25-12-2026): las imágenes (icono, LiveArea, portada, capturas) sí se pueden subir.
 - No editar a mano el código traducido: se arregla el traductor o se añade un reemplazo propio.
 - Relojes: 500/222 MHz, los sube el usuario (más calor y desgaste). Anotar con cuáles se midió.
 - En cada build informar: RAM (< 381 MiB), VRAM (< 112 MiB), audio (< 1 ms por frame) y carga de cada núcleo.
