@@ -2,7 +2,7 @@
 
 Leyenda: ✅ visto en la Vita · 🖥️ solo en PC (incluye Vita3K) · ⬜ pendiente
 
-Actualizado: 25-12-2026. **Menú, mapa y primer combate funcionan en la Vita real, en español. Ahora se está afinando para llegar a 60 fps. El juego completo aún no se ha jugado en la consola.**
+Actualizado: 25-12-2026. **Menú, mapa y primer combate funcionan en la Vita real, en español. Ahora se está afinando para llegar a 60 fps. La versión con MODS ya se probó en la Vita. El juego completo se recorre hasta el final en PC y Vita3K (saltando combates); en la consola aún no.**
 
 ## Hitos
 | Hito | Qué significa terminarlo | Estado |
@@ -11,9 +11,9 @@ Actualizado: 25-12-2026. **Menú, mapa y primer combate funcionan en la Vita rea
 | H1 · Motor y traductor | El código del juego compila y corre fuera de Unity | 🖥️ hecho (606 de 648 funciones del motor) |
 | H2 · Primer combate en la consola | Menú, mapa y un turno en la Vita | ✅ hecho (24-12) |
 | H3 · Fluidez | 60 fps en mapa, combate y menús, a 333/111 | ✅ en menú, dificultad, mapa y combate (25-12). Quedan el cartel del tutorial (52), los cambios de pantalla (44–56) y las pantallas sin medir: tienda, descanso, jefes |
-| H4 · Juego entero en PC y Vita3K | Tutorial, eventos, tienda, jefes, 3 arenas, final, guardar y continuar, idiomas | ⬜ a medias |
+| H4 · Juego entero en PC y Vita3K | Tutorial, eventos, tienda, jefes, 3 arenas, final, guardar y continuar, idiomas | 🖥️ recorrido hasta el final y guardar/continuar; ⬜ ganar a todos los campeones peleando, jefe secreto, todas las clases |
 | H5 · Juego entero en la Vita | Una partida completa sin cierres, sonido oído, suspender y volver | ⬜ |
-| H6 · Extras | Táctil, menú MODS con fuentes y tamaño de texto, logros | 🖥️ MODS, logros y toque en PC; ⬜ en la Vita |
+| H6 · Extras | Táctil, menú MODS con fuentes y tamaño de texto, logros | ✅ MODS visto en la Vita; 🖥️ logros y toque; ⬜ toque con el dedo |
 | H7 · Publicar | Convertidor en PC, icono y LiveArea | ⬜ |
 
 ## Cómo vamos frente a las reglas de los ports
@@ -80,7 +80,7 @@ Ninguno visible. Atajos exactos (25-12): no se pinta lo totalmente transparente 
 
 ## Fase 4 — Juego completo en Vita3K
 - ⬜ Tutorial, eventos, tienda, mejoras y jefes: en PC abren tutorial, tienda, descanso, meditación y mejoras; en una partida el campeón se saltó, no se combatió
-- 🖥️ Las tres arenas y el final normal, saltando combates (PC). ⬜ En Vita3K
+- 🖥️ Las tres arenas y el final normal, saltando combates (PC y Vita3K, 25-12: arena final en el cuadro 24.000 de 45.000, sin cierres, y el juego vuelve al menú)
 - ⬜ Todas las clases, cartas, objetos y dificultades
 - 🖥️ 25-12: guardar y continuar (PC y Vita3K): mismo mapa, vida y peleas ganadas. El juego guarda al completar cada casilla, no antes de la primera
 - 🖥️ Español, inglés, japonés, coreano y ruso vistos en PC. 🖥️ Alemán y chino tradicional vistos en las partidas automáticas. ⬜ Chino simplificado
@@ -93,7 +93,7 @@ Ninguno visible. Atajos exactos (25-12): no se pinta lo totalmente transparente 
 
 - 🖥️ 25-12: arreglado un atasco sin salida: en «Elige una carta» el botón CONFIRMAR dejaba de responder a partir de la segunda vez. Tres partidas abriéndola a propósito una y otra vez: siempre se puede salir
 - 🖥️ 25-12: arreglado un cierre que pasaba a veces (la limpieza de memoria leía fuera de la pila)
-- 🖥️ 25-12: Vita3K, partida automática de 15.600 cuadros saltando combates: mapa, meditar, mejorar y clonar cartas bien. De dos intentos, en el primero se cerró el propio emulador (c0000374, a mitad); el segundo terminó. ⬜ Repetir más veces para descartar que sea nuestro
+- 🖥️ 25-12: Vita3K, partida automática de 15.600 cuadros saltando combates: mapa, meditar, mejorar y clonar cartas bien. De dos intentos, en el primero se cerró el propio emulador (c0000374, a mitad); el segundo terminó. Repetido el 25-12 con 45.000 cuadros: sin cierre. ⬜ Seguir vigilando
 
 ## Fase 5 — Juego completo en la Vita
 - ⬜ Partida completa a los fps elegidos
@@ -102,7 +102,7 @@ Ninguno visible. Atajos exactos (25-12): no se pinta lo totalmente transparente 
 - ⬜ Suspender y reanudar
 
 ## Fase 6 — Extras y publicación
-- 🖥️ 25-12: menú MODS con la letra original y las 15 comunes (PC): cambia al momento, se guarda y ningún texto se mueve. Lo que una fuente no trae sigue con la original. 25-12: visto igual en Vita3K, con Ajustes y toque. ⬜ Las cuatro del sistema de la Vita; ⬜ tamaño de texto; ⬜ verlo en la Vita
+- 🖥️ 25-12: menú MODS con la letra original y las 15 comunes (PC): cambia al momento, se guarda y ningún texto se mueve. Lo que una fuente no trae sigue con la original. 25-12: visto igual en Vita3K, con Ajustes y toque. ✅ Visto en la Vita 76 (se elige la letra y cambia todo). ⬜ Las cuatro del sistema de la Vita; ⬜ tamaño de texto
 - 🖥️ 25-12: logros guardados en `guardado/logros.txt` (PC). ⬜ Pantalla para verlos
 - ⬜ Convertidor en PC para que cada uno use su copia
 - 🖥️ Icono y LiveArea: dibujo propio en `plataforma/sce_sys` (público) y versión con las imágenes que dio el usuario, solo para su copia (`work/`). ⬜ Verlos en la Vita
@@ -118,6 +118,7 @@ Ninguno visible. Atajos exactos (25-12): no se pinta lo totalmente transparente 
 | Igual, 40.000 cuadros seguidos (unos 16 min), 24-12-2026 | Vita 76 real | 333/111 (500/222 no se llegó a poner) | 41,0 sin bajar | memoria del juego de 10,7 a 18,1 MB: sube sin llegar a la primera limpieza automática; sigue sin verse una limpieza en la Vita | 69 MiB | 1,83 % de un núcleo (0,31 ms por cuadro a 60 fps) | 31/3/1/14 % |
 | **Dibujo aligerado**, mismo combate, 25-12-2026 | Vita 75 real (PCH-1101) | 333/111 | **58,8** (antes 42,0 en la misma partida); 8 de 300 cuadros tarde; entrada y mapa 36–46 | libre fuera del juego 136 MiB al arrancar los gráficos | 69 MiB | 1,84 % de un núcleo (0,31 ms por cuadro a 60) | 39/3/1/20 % |
 | Entrada y mapa aligerados, 25-12-2026 | Vita 75 y 76 reales | 333/111 | menú **60**, dificultad 59–60, mapa **60** (antes 40), combate **60** (1–2 de 300 tarde), tutorial 52 | sin cambios | 69 MiB | 0,31 ms | 41/3/1/15 % |
+| Versión con MODS, menús, mapa y combate, 25-12-2026 | Vita 76 real | 333/111 | menú y mapa **60**, combate **60** con bajadas cortas a 44–57 en cambios de pantalla y animaciones | 136 MiB libres fuera del juego al arrancar los gráficos | 70 MiB | 0,31 ms | 49/3/1/18 % |
 
 Sonido: se mide en % de un núcleo, porque trabaja a ritmo fijo; dividirlo por los cuadros dibujados lo infla cuando los fps bajan (el «1,49 ms» de la primera medida). Descompresión acelerada el 24-12 (mismo resultado, la mitad de tiempo en PC): en la Vita el sonido completo gasta un 25 % menos.
 
