@@ -1,7 +1,7 @@
-# Icono y LiveArea. Sin argumentos: dibujo propio, sin nada del juego -> plataforma/sce_sys (publico).
-# --personal <carpeta con library_hero, logo...> [icono.png]: arte de la copia del usuario -> work/sce_sys_personal (nunca en git ni en un VPK publico).
+# Icono y LiveArea. Sin argumentos: con las imagenes de plataforma/arte -> plataforma/sce_sys. --propio: dibujo de reserva, sin nada del juego.
+# --personal <carpeta con library_hero, logo...> [icono.png]: arte sacado de la copia del usuario -> work/sce_sys_personal.
 import os,sys,math,random,glob
-from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageOps
+from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageOps,ImageChops
 R=os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); K=3
 F=os.path.join(R,'../_VitaComun/recursos/fuentes/Quantico.ttf'); ROJO=(196,72,70); AZUL=(92,142,190); NOCHE=(22,14,18); ARENA=(196,150,96)
 def guarda(im,d,n): # 8 bits con paleta completa: si no, la consola da el error 0x8010113D
@@ -40,15 +40,18 @@ def personal(o,ico=None):
     p=ImageOps.fit(H,(960,544),Image.LANCZOS); pon(p,460,480,400); guarda(p,S,'pic0.png'); b=ImageOps.fit(H,(840,500),Image.LANCZOS); pon(b,330,420,400); guarda(b,S,'livearea/contents/bg.png'); g=ImageOps.fit(H,(280,158),Image.LANCZOS); pon(g,170,140,70); guarda(g,S,'livearea/contents/startup.png')
     i=Image.open(ico).convert('RGBA') if ico else ImageOps.fit(H,(128,128)).convert('RGBA'); z=Image.new('RGBA',i.size,NOCHE+(255,)); z.alpha_composite(i); guarda(z.resize((128,128),Image.LANCZOS),S,'icon0.png')
 def usuario(o): # imagenes que dio el usuario: fondo 960x544, icono redondo y hoja de tres logotipos (se usa el tercero)
-    S=os.path.join(R,'work/sce_sys_personal'); H=Image.open(os.path.join(o,'fondo.png')).convert('RGB'); L=Image.open(os.path.join(o,'logos.png')).convert('RGBA'); L=L.crop((0,712,L.width,L.height)); L=L.crop(L.getchannel('A').point(lambda v:255 if v>40 else 0).getbbox())
-    def pon(im,w,x,y,f): # sombra detras para que se lea sobre cualquier fondo
-        l=L.resize((w,L.height*w//L.width),Image.LANCZOS); m=Image.new('L',im.size); m.paste(l.getchannel('A'),(x-l.width//2,y-l.height//2)); m=m.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(f)).point(lambda v:min(255,int(v*1.7))); im.paste((8,4,10),mask=m); im.paste(l,(x-l.width//2,y-l.height//2),l)
+    S=os.path.join(R,'plataforma/sce_sys'); H=Image.open(os.path.join(o,'fondo.png')).convert('RGB'); L=Image.open(os.path.join(o,'logos.png')).convert('RGBA'); L=L.crop((0,712,L.width,L.height)); L=L.crop(L.getchannel('A').point(lambda v:255 if v>40 else 0).getbbox())
+    def pon(im,w,x,y,f,borde=0): # sombra detras para que se lea sobre cualquier fondo
+        l=L.resize((w,L.height*w//L.width),Image.LANCZOS); m=Image.new('L',im.size); m.paste(l.getchannel('A'),(x-l.width//2,y-l.height//2)); m=m.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(f)).point(lambda v:min(255,int(v*1.7)))
+        if borde: # la sombra se apaga antes del borde: sin ella, el boton queda igual que el fondo que tapa
+            W,H2=im.size; r=Image.new('L',(W,H2)); r.putdata([int(255*min(1,max(0,min(a,b,W-1-a,H2-1-b)-2)/borde)) for b in range(H2) for a in range(W)]); m=ImageChops.multiply(m,r)
+        im.paste((8,4,10),mask=m); im.paste(l,(x-l.width//2,y-l.height//2),l)
     p=ImageOps.fit(H,(960,544),Image.LANCZOS); pon(p,500,330,350,9); guarda(p,S,'pic0.png'); b=ImageOps.fit(H,(840,500),Image.LANCZOS,centering=(1,.5)); guarda(b,S,'livearea/contents/bg.png')
-    g=b.crop((280,139,560,297)); pon(g,248,140,60,5); # el boton es solo el logo: detras, el mismo trozo de fondo que tapa
+    g=b.crop((280,139,560,297)); pon(g,248,140,60,5,borde=30); # el boton es solo el logo: detras, el mismo trozo de fondo que tapa
     guarda(g,S,'livearea/contents/startup.png')
     i=Image.open(os.path.join(o,'icono.png')).convert('RGB'); c=i.convert('L').point(lambda v:255 if v<200 else 0).getbbox() # solo el circulo, llenando la burbuja y sin esquinas blancas
     i=i.crop(c).resize((132,132),Image.LANCZOS).crop((2,2,130,130)); m=Image.new('L',(512,512)); ImageDraw.Draw(m).ellipse([6,6,505,505],fill=255); z=Image.new('RGB',(128,128),NOCHE); z.paste(i,mask=m.resize((128,128),Image.LANCZOS)); guarda(z,S,'icon0.png')
 if __name__=='__main__':
-    if sys.argv[1:2]==['--usuario']: usuario(sys.argv[2]); sys.exit()
-    if sys.argv[1:2]==['--personal']: personal(*sys.argv[2:4])
-    else: propio()
+    if sys.argv[1:2]==['--propio']: propio()
+    elif sys.argv[1:2]==['--personal']: personal(*sys.argv[2:4])
+    else: usuario(os.path.join(R,'plataforma/arte'))

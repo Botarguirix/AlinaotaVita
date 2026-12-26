@@ -105,7 +105,7 @@ Ninguno visible. Atajos exactos (25-12): no se pinta lo totalmente transparente 
 - 🖥️ 25-12: menú MODS con la letra original y las 15 comunes (PC): cambia al momento, se guarda y ningún texto se mueve. Lo que una fuente no trae sigue con la original. 25-12: visto igual en Vita3K, con Ajustes y toque. ✅ Visto en la Vita 76 (se elige la letra y cambia todo). ⬜ Las cuatro del sistema de la Vita; ⬜ tamaño de texto
 - 🖥️ 25-12: logros guardados en `guardado/logros.txt` (PC). ⬜ Pantalla para verlos
 - ⬜ Convertidor en PC para que cada uno use su copia
-- 🖥️ Icono y LiveArea: dibujo propio en `plataforma/sce_sys` (público) y versión con las imágenes que dio el usuario, solo para su copia (`work/`). ⬜ Verlos en la Vita
+- 🖥️ Icono y LiveArea con las imágenes del usuario (`plataforma/arte` → `plataforma/sce_sys`); el 25-12 el usuario decidió que las imágenes sí se suben al repositorio. Botón de inicio con el borde difuminado. ⬜ Verlos en la Vita
 
 ## Medidas por build
 | Build | Dónde | Relojes | fps | RAM | VRAM | Audio | Núcleos 0/1/2/3 |
