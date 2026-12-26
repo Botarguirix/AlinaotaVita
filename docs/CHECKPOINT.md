@@ -2,7 +2,8 @@
 
 - **Fecha:** 25-12-2026, 21:10.
 - **Versión buena:** la instalada en la Vita 79 (logros en MODS, sin 30 fps, jefe secreto arreglado): combate 58 fps a 333/111. La Vita 76 tiene la anterior (portada nueva).
-- **A medias:** buscar el tirón regular del combate en la Vita (unos 20 cuadros tarde de cada 300; en PC no sale). `build/vita/alina_prueba.vpk` actual ya anota líneas `[lento]` (recogidas de memoria incluidas): instalar en una Vita libre, jugar `work/guion_v2.txt` y leer el registro.
+- **Dos versiones (pedido del usuario, 25-12):** `bash tools/vita.sh` crea `build/vita/alina.vpk` (jugar a mano, ALIN00001, sin guiones ni robot) y `build/vita/alina_pruebas.vpk` (ALIN00002 «Alina PRUEBAS», lee `guion.txt`/`pruebas.txt` y usa `guardado_pruebas`). Las dos probadas en Vita3K.
+- **A medias:** instalar las dos en la Vita 79 (en espera de turno). Luego medir el tirón del combate con la de pruebas (líneas `[lento]`, guion `work/guion_v2.txt`).
 
 ## Siguientes pasos
 1. Medir con la versión que anota `[lento]` y arreglar la causa.

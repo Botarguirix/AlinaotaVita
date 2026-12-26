@@ -1,11 +1,11 @@
 # Juega en el Vita3K propio del proyecto, guarda una captura cada vez que el guion pide foto y cierra solo ese proceso.
-param([string]$Guion = '', [int]$Segundos = 100, [string]$Id = 'ALIN00001', [switch]$Sigue)
-$r = Split-Path $PSScriptRoot; $fs = "$r\work\vita3k\fs\ux0"; $app = "$fs\app\$Id"; $dat = "$fs\data\alina"
+param([string]$Guion = '', [int]$Segundos = 100, [string]$Id = '', [switch]$Sigue)
+$r = Split-Path $PSScriptRoot; $b = "$r\build\vita"; $g = "guardado"; if ($Guion) { $b = "$b\pruebas"; $g = "guardado_pruebas" }; if (-not $Id) { $Id = if ($Guion) { 'ALIN00002' } else { 'ALIN00001' } }; $fs = "$r\work\vita3k\fs\ux0"; $app = "$fs\app\$Id"; $dat = "$fs\data\alina"
 New-Item -ItemType Directory -Force "$app\sce_sys", $dat, "$r\work\fotos" | Out-Null
-Copy-Item "$r\build\vita\eboot.bin" "$app\eboot.bin" -Force; Copy-Item "$r\build\vita\param.sfo" "$app\sce_sys\param.sfo" -Force
+Copy-Item "$b\eboot.bin" "$app\eboot.bin" -Force; Copy-Item "$b\param.sfo" "$app\sce_sys\param.sfo" -Force
 robocopy "$r\work\datos" $dat /E /XO /NJH /NJS /NFL /NDL /NP | Out-Null
 foreach ($f in 'registro.txt', 'guion.txt', 'pruebas.txt') { if (Test-Path "$dat\$f") { Remove-Item "$dat\$f" } }
-if (-not $Sigue -and (Test-Path "$dat\guardado")) { Remove-Item "$dat\guardado" -Recurse }
+if (-not $Sigue -and (Test-Path "$dat\$g")) { Remove-Item "$dat\$g" -Recurse }
 if ($Guion -eq 'pruebas') { New-Item -ItemType Directory -Force "$dat\ref" | Out-Null; Copy-Item "$r\work\ref\*" "$dat\ref" -Force; 'si' | Set-Content "$dat\pruebas.txt" } elseif ($Guion) { Copy-Item "$r\$Guion" "$dat\guion.txt" }
 $p = Start-Process "$r\work\vita3k\emu\Vita3K.exe" -ArgumentList '--frontend', 'sdl', '-r', $Id -WorkingDirectory "$r\work\vita3k\emu" -PassThru
 $null = $p.Handle # sin esto no se puede leer el codigo de salida

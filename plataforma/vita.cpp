@@ -60,14 +60,20 @@ static bool desempaca()
 }
 int main()
 {
-    void* base; ruta_datos = "ux0:data/alina"; ruta_guardado = "ux0:data/alina/guardado"; sceIoMkdir("ux0:data", 0777); sceIoMkdir("ux0:data/alina", 0777); std::string t;
+    void* base; ruta_datos = "ux0:data/alina"; ruta_guardado = "ux0:data/alina/guardado";
+#ifdef PRUEBAS
+    ruta_guardado = "ux0:data/alina/guardado_pruebas"; // las pruebas no tocan la partida del jugador
+#endif
+    sceIoMkdir("ux0:data", 0777); sceIoMkdir("ux0:data/alina", 0777); std::string t;
     // Idioma de la consola -> numeros de idioma de Unity; los que el juego no trae quedan en ingles. Solo cuenta la primera vez: luego manda la opcion guardada
     { extern int idioma_sistema; SceAppUtilInitParam ip; SceAppUtilBootParam bp; memset(&ip, 0, sizeof ip); memset(&bp, 0, sizeof bp); sceAppUtilInit(&ip, &bp); int l = -1; sceAppUtilSystemParamGetInt(SCE_SYSTEM_PARAM_ID_LANG, &l); idioma_sistema = l == SCE_SYSTEM_PARAM_LANG_SPANISH ? 34 : l == SCE_SYSTEM_PARAM_LANG_GERMAN ? 15 : l == SCE_SYSTEM_PARAM_LANG_JAPANESE ? 22 : l == SCE_SYSTEM_PARAM_LANG_KOREAN ? 23 : l == SCE_SYSTEM_PARAM_LANG_RUSSIAN ? 30 : l == SCE_SYSTEM_PARAM_LANG_CHINESE_S ? 40 : l == SCE_SYSTEM_PARAM_LANG_CHINESE_T ? 41 : 10; if (arch_lee(ruta_datos + "/idioma.txt", t)) idioma_sistema = atoi(t.c_str()); registro("idioma de la consola %d, del juego %d\n", l, idioma_sistema); }
     sceCtrlSetSamplingMode(SCE_CTRL_MODE_ANALOG_WIDE); sceTouchSetSamplingState(SCE_TOUCH_PORT_FRONT, SCE_TOUCH_SAMPLING_STATE_START); sceKernelChangeThreadCpuAffinityMask(sceKernelGetThreadId(), SCE_KERNEL_CPU_MASK_USER_0);
     registro("relojes CPU %d GPU %d bus %d\n", scePowerGetArmClockFrequency(), scePowerGetGpuClockFrequency(), scePowerGetBusClockFrequency());
     if (!desempaca()) { registro("[fin] datos incompletos\n"); sceKernelExitProcess(1); }
+#ifdef PRUEBAS
     if (arch_lee(ruta_datos + "/pruebas.txt", t)) { int r = pruebas(&base, ruta_datos + "/ref"); registro("pruebas %d\n", r); sceKernelExitProcess(0); }
     if (arch_lee(ruta_datos + "/guion.txt", t)) guion_lee(t);
+#endif // la version para jugar a mano no tiene guiones, recorridos ni botones automaticos
     SceKernelFreeMemorySizeInfo m; m.size = sizeof m; sceKernelGetFreeMemorySize(&m); registro("[memoria] libre RAM %d MiB, VRAM %d MiB, continua %d MiB\n", m.size_user >> 20, m.size_cdram >> 20, m.size_phycont >> 20);
     // vitaGL solo se queda con 40 MiB de RAM: reservar mas cuesta arranque y no hace falta
     int q = m.size_user - (40 << 20); vglInitWithCustomThreshold(0, pantW, pantH, q > 0 ? q : 0, 0, m.size_phycont, 0, SCE_GXM_MULTISAMPLE_NONE); sceKernelGetFreeMemorySize(&m); registro("[memoria] tras graficos: RAM %d MiB, VRAM %d MiB\n", m.size_user >> 20, m.size_cdram >> 20);
