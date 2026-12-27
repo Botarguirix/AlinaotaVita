@@ -33,8 +33,8 @@ static std::vector<std::string> lista1(const std::string& p) { std::vector<std::
 #endif
 void arch_crea(const std::string& p) { for (size_t i = 1; i <= p.size(); i++) if (i == p.size() || p[i] == '/' || p[i] == '\\') if (p[i - 1] != ':') crea1(p.substr(0, i)); }
 static bool guarda1(const std::string& p, const std::string& s) { std::string t = p + ".tmp", o = p + ".old"; if (!escribe(t, s)) return false; borra1(o); bool habia = hay1(p, false); if (habia && !mueve(p, o)) return false; if (!mueve(t, p)) { if (habia) mueve(o, p); return false; } if (habia) borra1(o); return true; }
-// --- Guardar en otro hilo: escribir y asegurar en la tarjeta tarda 0,1-0,2 s y se notaba como un tiron. Se guarda en orden, y quien
-// quiera leer, buscar o borrar espera antes a que no quede nada por escribir. Al salir se espera tambien (arch_espera).
+// --- Guardar en otro hilo: escribir y asegurar en la tarjeta tarda 0,1-0,2 s y se notaba como un tiron. Se guarda en orden; leer y buscar
+// responden con lo que esta en cola; borrar, listar y salir esperan a que no quede nada por escribir (arch_espera).
 #include <pthread.h>
 #include <deque>
 #ifdef __vita__
@@ -56,13 +56,14 @@ static void* guardador(void*)
     }
 }
 void arch_espera() { pthread_mutex_lock(&mG); while (!porGuardar.empty()) pthread_cond_wait(&cNada, &mG); pthread_mutex_unlock(&mG); }
-static bool pendiente(const std::string& p) { pthread_mutex_lock(&mG); bool r = false; for (auto& q : porGuardar) if (q.p == p) r = true; pthread_mutex_unlock(&mG); return r; }
+// Lo ultimo que se mando guardar en p, aunque aun no este escrito: el juego lee y busca el archivo justo despues de guardarlo
+static bool pendiente(const std::string& p, std::string* s) { pthread_mutex_lock(&mG); bool r = false; for (auto q = porGuardar.rbegin(); !r && q != porGuardar.rend(); ++q) if (q->p == p) { r = true; if (s) *s = q->s; } pthread_mutex_unlock(&mG); return r; }
 bool arch_guarda(const std::string& p, const std::string& s)
 {
     pthread_mutex_lock(&mG); if (!hiloG) { pthread_t h; pthread_attr_t a; pthread_attr_init(&a); pthread_attr_setstacksize(&a, 65536); hiloG = pthread_create(&h, &a, guardador, 0) ? -1 : 1; }
     if (hiloG > 0) { porGuardar.push_back({ p, s }); pthread_cond_signal(&cHay); } pthread_mutex_unlock(&mG); return hiloG > 0 || guarda1(p, s);
 }
-bool arch_lee(const std::string& p, std::string& s) { if (pendiente(p)) arch_espera(); return lee1(p, s); }
-bool arch_hay(const std::string& p, bool d) { arch_espera(); return hay1(p, d); }
+bool arch_lee(const std::string& p, std::string& s) { return pendiente(p, &s) || lee1(p, s); }
+bool arch_hay(const std::string& p, bool d) { return pendiente(p, 0) ? !d : hay1(p, d); }
 void arch_borra(const std::string& p) { arch_espera(); borra1(p); }
 std::vector<std::string> arch_lista(const std::string& p) { arch_espera(); return lista1(p); }
