@@ -107,6 +107,7 @@ Ninguno visible. Atajos exactos (25-12): no se pinta lo totalmente transparente 
 ## Fase 6 — Extras y publicación
 - 🖥️ 25-12: menú MODS con la letra original y las 15 comunes (PC): cambia al momento, se guarda y ningún texto se mueve. Lo que una fuente no trae sigue con la original. 25-12: visto igual en Vita3K, con Ajustes y toque. ✅ Visto en la Vita 76 (se elige la letra y cambia todo). ⬜ Las cuatro del sistema de la Vita; ⬜ tamaño de texto
 - 🖥️ 25-12: logros guardados en `guardado/logros.txt` (PC). 🖥️ Se ven al final del menú MODS (PC y Vita3K)
+- 🖥️ 27-12: botones de PlayStation en pantalla (los trae el juego), encendidos de serie una vez, también en partidas empezadas; se apagan en Ajustes. L2/R2 son SELECT + L/R. ⬜ Verlos en la Vita
 - ⬜ Convertidor en PC para que cada uno use su copia
 - 🖥️ Icono y LiveArea con las imágenes del usuario (`plataforma/arte` → `plataforma/sce_sys`); el 25-12 el usuario decidió que las imágenes sí se suben al repositorio. Botón de inicio con el borde difuminado. ⬜ Verlos en la Vita
 

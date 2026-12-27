@@ -52,7 +52,15 @@ NAT(void, N_Survivor_UISteamWorkshopItem__OnToggleClick_1, Obj* item, uint8_t)
 // Se le dice que es esa version solo mientras prepara la pantalla de Ajustes; lo deshace mods_fin al leer la pantalla o al acabar el cuadro.
 static int32_t version = -1; // El selector de fotogramas sobra: la consola va a 60
 static void sin_fps() { static Klass* K = clase("Survivor.UIOptionView"); for (Nat* n : tabla) if (n && !n->muerto && n->cls == 114) { Guion* g = (Guion*)n; if (g->k != K || !g->m) continue; Obj* p = ((T_Survivor_UIOptionView*)g->m)->f38_panelFps; if (p) m_GameObject_SetActive_a6a3f849(il_es(p->k, clase("UnityEngine.GameObject")) ? p : goDe(p), 0); } }
-void mods_fin() { if (version >= 0) sin_fps(); if (version >= 0 && s_T_Survivor_MainController.f0_instance) ((T_Survivor_MainController*)s_T_Survivor_MainController.f0_instance)->f38_buildVersion = version; version = -1; }
+// Botones en pantalla: siempre los de PlayStation. Se encienden la primera vez (tambien en partidas ya empezadas); despues manda Ajustes.
+static void iconos()
+{
+    static bool hecho; auto* m = (T_Survivor_MainController*)s_T_Survivor_MainController.f0_instance; if (hecho || !m || !m->f35_isInit || !m->f52_optionInfo || !m->f30_naviCtrl) return; hecho = true;
+    auto* o = (T_Survivor_OptionInfo*)m->f52_optionInfo; o->f14_forceUseGamepadIcon = 2; m_NavigationController_UpdateForceUseGamepadIcon_39c67155(m->f30_naviCtrl, 2);
+    std::string t; if (arch_lee(ruta_guardado + "/iconos.ini", t)) return; arch_guarda(ruta_guardado + "/iconos.ini", "encendidos\n");
+    o->f4_isShowHotkey = 1; m_NavigationController_UpdateHotkeyVisible_cb54c048(m->f30_naviCtrl, 1); m_SaveGameController_SaveOptionInfo_825cb4ba(m->f2_saveGameCtrl, m->f52_optionInfo); registro("[iconos] PlayStation, a la vista\n");
+}
+void mods_fin() { iconos(); if (version >= 0) sin_fps(); if (version >= 0 && s_T_Survivor_MainController.f0_instance) ((T_Survivor_MainController*)s_T_Survivor_MainController.f0_instance)->f38_buildVersion = version; version = -1; }
 NAT(uint8_t, N_MWUtil_SteamUtilsHelper__IsSteamRunningOnSteamDeck_0, Obj*) { auto* m = (T_Survivor_MainController*)s_T_Survivor_MainController.f0_instance; if (m && version < 0) { version = m->f38_buildVersion; m->f38_buildVersion = 6; } return 0; }
 // Menu principal: fuera los botones de Steam y Discord, que en la consola no llevan a ningun sitio
 NAT(void, N_Survivor_UIMainMenuView__SetLanguageCallback_1, Obj* v, Obj* f) { auto* m = (T_Survivor_UIMainMenuView*)v; m_UIButton_SetCallback_89354374(m->f2_languageBtn, f); for (Obj* b : { m->f7_discordBtn, m->f8_steamBtn }) if (b) m_GameObject_SetActive_a6a3f849(m_Component_get_gameObject_99b1369f(b), 0); }
