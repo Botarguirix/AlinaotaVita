@@ -16,4 +16,4 @@ $t = Get-Date; $v = 0; $fin = $false
 while (((Get-Date) - $t).TotalSeconds -lt $Segundos -and -not $p.HasExited -and -not $fin) { Start-Sleep -Milliseconds 150; if (Test-Path "$dat\registro.txt") { $l = @(Get-Content "$dat\registro.txt" -ErrorAction SilentlyContinue); for (; $v -lt $l.Count; $v++) { if ($l[$v] -match '^\[foto\] .*?([a-z0-9_]+)(\.bmp)?$') { Foto ('v_' + $Matches[1]) } elseif ($l[$v] -match '^\[fin\]|^pruebas ') { $fin = $true } } } }
 "tiempo {0:n0} s, cerrado solo: {1}, codigo {2:x}" -f ((Get-Date) - $t).TotalSeconds, $p.HasExited, $(if ($p.HasExited) { $p.ExitCode })
 if (-not $p.HasExited) { Foto 'v_ultima'; Stop-Process -Id $p.Id }
-Get-Content "$dat\registro.txt" -ErrorAction SilentlyContinue | Group-Object | ForEach-Object { $_.Name } | Select-Object -First 60
+Get-Content "$dat\registro.txt" -ErrorAction SilentlyContinue | Group-Object | ForEach-Object { $_.Name } | Select-Object -First 400
