@@ -3,6 +3,11 @@
 #include "part.h"
 #include "gl.h"
 #include <algorithm>
+#include <pthread.h>
+#include <unistd.h>
+#ifdef __vita__
+#include <psp2/kernel/threadmgr.h>
+#endif
 extern std::string ruta_datos; struct EstDib { int ordenes, verts, texs; double cpu; } dib;
 #ifdef __vita__
 #define PRE "precision mediump float;\n"
@@ -42,9 +47,39 @@ void dibuja_inicia()
 void tex_borra(Textura* t) { if (t->gl) { GLuint g = t->gl; glDeleteTextures(1, &g); t->gl = 0; } t->pedida = false; }
 size_t texMem; bool arch_lee(const std::string&, std::string&);
 void mods_letras(Textura*, uint8_t*, int, int);
-void tex_sube(Textura* t)
+int texN, texB; double texT, ahora(); // imagenes subidas en este cuadro: cuantas, bytes y tiempo (para saber por que un cuadro es lento)
+static void sube(Textura* t);
+void tex_sube(Textura* t) { if (t->pedida) return; double q = ahora(); sube(t); double d = ahora() - q; texT += d; texN++; static bool ver = getenv("IMAGENES"); if (ver) registro("[subida] %s_%lld %dx%d %.1f ms\n", t->arch >= 0 ? archs[t->arch].nom : "-", (long long)t->pid, t->w, t->h, d * 1000); }
+// Precarga: las imagenes del combate (medidas con las ocho clases) se leen en otro hilo mientras se juega el menu y el mapa, y se suben de una en una.
+// Sin esto, entrar en combate lee unos 14 MB de golpe y la Vita se para cerca de un segundo. Si una hace falta antes, se lee como siempre.
+static const short PRE0[] = { 89, 96, 88, 97, 94, 274, 234, 246, 307, 87, 206, 267, 93, 163, 288, 181, 184, 309, 257, 263, 202, 141, 92, 211, 95, 153, 278, 113, 171, 235, 253, 298, 279, 159, 304, 240, 122, 137, 90, 101, 286, 174, 319, 305, 239, 266, 177, 119 }, PRE1[] = { 9, 12, 11, 10, 14, 13 };
+static pthread_mutex_t preM = PTHREAD_MUTEX_INITIALIZER; static std::string preRuta, preDatos; static int preEst; /* 0 libre, 1 pedida, 2 leida, 3 terminar */ static std::string* preUsa;
+static std::string tex_ruta(Textura* t) { std::string a = archs[t->arch].nom; size_t p = a.rfind('.'); if (p != std::string::npos) a = a.substr(0, p); return ruta_datos + "/img/" + a + "_" + std::to_string(t->pid) + ".tex"; }
+static void* preHilo(void*)
 {
-    if (t->pedida) return; t->pedida = true; std::string b; const uint8_t* d = 0; int w = t->w, h = t->h, f = 32; size_t n = 0; if (t->arch >= 0) { std::string a = archs[t->arch].nom; size_t p = a.rfind('.'); if (p != std::string::npos) a = a.substr(0, p); a = ruta_datos + "/img/" + a + "_" + std::to_string(t->pid) + ".tex"; if (!arch_lee(a, b) || b.size() < 20) { registro("[img] falta %s (%s)\n", a.c_str(), t->nom.c_str()); return; } int32_t k[4]; memcpy(k, &b[4], 16); w = k[0]; h = k[1]; f = k[2]; n = k[3]; d = (const uint8_t*)&b[20]; if (f == 8) mods_letras(t, (uint8_t*)&b[20], w, h); } else if (!t->px.empty()) { d = t->px.data(); f = t->px.size() == (size_t)w * h ? 8 : 32; } else return;
+#ifdef __vita__
+    sceKernelChangeThreadCpuAffinityMask(sceKernelGetThreadId(), SCE_KERNEL_CPU_MASK_USER_2);
+#endif
+    for (;;) {
+        pthread_mutex_lock(&preM); int e = preEst; std::string r = preRuta; pthread_mutex_unlock(&preM); if (e == 3) return 0;
+        if (e == 1) { std::string b; arch_lee(r, b); pthread_mutex_lock(&preM); preDatos.swap(b); preEst = 2; pthread_mutex_unlock(&preM); } else usleep(4000);
+    }
+}
+static void olvidaTex(); // subir una imagen cambia la textura puesta: el siguiente lote debe volver a ponerla
+void precarga_paso()
+{
+    static std::vector<Textura*> cola; static size_t i; static int cuadros; static bool fin; if (fin) return;
+    if (++cuadros == 1) { pthread_t h; pthread_attr_t at; pthread_attr_init(&at); pthread_attr_setstacksize(&at, 65536); if (pthread_create(&h, &at, preHilo, 0)) fin = true; } // en el arranque: en PC crear un hilo detiene el dibujo 0,1 s
+    if (cuadros < 60) return;
+    if (cuadros == 60) { for (int k = 0; k < 2; k++) { int a = pak_archivo(k ? "sharedassets1.assets" : "sharedassets0.assets"); if (a < 0) continue; for (int j = 0; j < (int)(k ? sizeof PRE1 : sizeof PRE0) / 2; j++) if (Textura* t = aT<Textura>(obj_carga(a, k ? PRE1[j] : PRE0[j]), 28)) cola.push_back(t); } obj_vacia_cola(); return; }
+    pthread_mutex_lock(&preM); int e = preEst; pthread_mutex_unlock(&preM); if (e == 1) return; // el hilo aun lee
+    if (e == 2) { if (!cola[i]->pedida && !preDatos.empty()) { preUsa = &preDatos; tex_sube(cola[i]); preUsa = 0; olvidaTex(); } std::string().swap(preDatos); i++; }
+    while (i < cola.size() && cola[i]->pedida) i++;
+    pthread_mutex_lock(&preM); if (i < cola.size()) { preRuta = tex_ruta(cola[i]); preEst = 1; } else { preEst = 3; fin = true; } pthread_mutex_unlock(&preM); if (fin) registro("[precarga] %d imagenes listas en el cuadro %d\n", (int)cola.size(), cuadros);
+}
+static void sube(Textura* t)
+{
+    if (t->pedida) return; t->pedida = true; std::string b; const uint8_t* d = 0; int w = t->w, h = t->h, f = 32; size_t n = 0; if (t->arch >= 0) { std::string a = tex_ruta(t); if (preUsa) b.swap(*preUsa); else if (!arch_lee(a, b)) b.clear(); if (b.empty() || b.size() < 20) { registro("[img] falta %s (%s)\n", a.c_str(), t->nom.c_str()); return; } int32_t k[4]; memcpy(k, &b[4], 16); w = k[0]; h = k[1]; f = k[2]; n = k[3]; texB += n; d = (const uint8_t*)&b[20]; if (f == 8) mods_letras(t, (uint8_t*)&b[20], w, h); } else if (!t->px.empty()) { d = t->px.data(); f = t->px.size() == (size_t)w * h ? 8 : 32; } else return;
     GLuint g; glGenTextures(1, &g); t->gl = g; glBindTexture(GL_TEXTURE_2D, g);
 #ifndef __vita__
     glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
@@ -54,6 +89,7 @@ void tex_sube(Textura* t)
 }
 // --- lotes
 struct Lote { uint8_t prog, mez, comp, op, mascC, nu; uint8_t ref, rm, wm, est; Textura* t[3]; float u[5][4]; }; static Lote act; static bool hayL; static std::vector<Vert> vb; static std::vector<uint16_t> ib; static float mvp[16]; static uint32_t marcaM = 1, marcaP[P_N]; static int progA = -1, mezA = -1; static uint32_t estA = ~0u; static unsigned texA[3]; static int mascA = 15;
+static void olvidaTex() { texA[0] = texA[1] = texA[2] = 0; }
 bool vuelcaD; int dib_viejo; // diagnostico: 1 pinta tambien lo invisible, 2 vineta calculada, 4 sin vineta, 8 pinta camaras tapadas, 16 sin sombreador corto
 // diagnostico: pantallas que cubre el lote (recortando cada vertice al borde)
 static void rect() { float x0 = 9, y0 = 9, x1 = -9, y1 = -9; unsigned a0 = 255; for (auto& v : vb) { float w = mvp[3] * v.p.x + mvp[7] * v.p.y + mvp[11] * v.p.z + mvp[15]; float a = (mvp[0] * v.p.x + mvp[4] * v.p.y + mvp[8] * v.p.z + mvp[12]) / w, b = (mvp[1] * v.p.x + mvp[5] * v.p.y + mvp[9] * v.p.z + mvp[13]) / w; x0 = fminf(x0, a); x1 = fmaxf(x1, a); y0 = fminf(y0, b); y1 = fmaxf(y1, b); if ((v.c >> 24) < a0) a0 = v.c >> 24; } registro("  rect %.2f %.2f %.2f %.2f alfa %u\n", x0, y0, x1, y1, a0); }

@@ -61,9 +61,10 @@ static Nat* nuevo(int c) { switch (c) { case 1: return new GO; case 4: case 224:
     case 21: return new Material; case 48: return new Shader; case 43: return new Malla; case 28: case 84: return new Textura; case 213: return new Sprite; case 74: return new Clip; case 91: case 221: return new Contr; case 49: return new Texto; case 128: return new Letra; case 687078895: return new Atlas; case 83: return new ClipSon; } return new Nat; }
 static Nat* conM(int c) { Nat* n = nuevo(c); n->cls = c; nat_alta(n); return n; }
 static Guion* guionNuevo(Klass* k) { Guion* g = new Guion; g->cls = 114; g->k = k; g->ms = mensajes(k); nat_alta(g); Obj* o = il_new(k); g->m = o; PTR(o) = (intptr_t)g; construye(o); return g; }
+int objN, copN; double copT; // diagnostico por cuadro: objetos leidos, copias y su tiempo
 Nat* obj_carga(int a, int64_t pid)
 {
-    auto& v = archs[a].e; auto it = std::lower_bound(v.begin(), v.end(), pid, [](const Ent& e, int64_t p) { return e.pid < p; }); if (it == v.end() || it->pid != pid) return 0; Ent& e = *it; if (e.n && !e.n->muerto) return e.n; if (e.cls == 114) { const char* nm = pak_cad(e.k); if (!strcmp(nm, "UnityEngine.InputSystem.UI.InputSystemUIInputModule")) nm = "UnityEngine.EventSystems.StandaloneInputModule"; Klass* k = clase(nm); if (!k || !k->vt || k->fl & KF_ABS) return 0; e.n = guionNuevo(k); } else e.n = conM(e.cls); e.n->arch = a; e.n->pid = pid; cola.push_back(e.n); return e.n;
+    auto& v = archs[a].e; auto it = std::lower_bound(v.begin(), v.end(), pid, [](const Ent& e, int64_t p) { return e.pid < p; }); if (it == v.end() || it->pid != pid) return 0; Ent& e = *it; if (e.n && !e.n->muerto) return e.n; if (e.cls == 114) { const char* nm = pak_cad(e.k); if (!strcmp(nm, "UnityEngine.InputSystem.UI.InputSystemUIInputModule")) nm = "UnityEngine.EventSystems.StandaloneInputModule"; Klass* k = clase(nm); if (!k || !k->vt || k->fl & KF_ABS) return 0; e.n = guionNuevo(k); } else e.n = conM(e.cls); e.n->arch = a; e.n->pid = pid; cola.push_back(e.n); objN++; return e.n;
 }
 Nat* pptr(int a, V v) { if (!v) return 0; int f; int64_t p; memcpy(&f, v.p, 4); memcpy(&p, v.p + 4, 8); if (!p) return 0; if (f) { if (f - 1 >= (int)archs[a].ext.size()) return 0; a = archs[a].ext[f - 1]; } return a < 0 ? 0 : obj_carga(a, p); }
 static Nat* ppL(Lec& l, int a) { int f = l.i4(); int64_t p; memcpy(&p, l.p, 8); l.p += 8; if (!p) return 0; if (f) { if (f - 1 >= (int)archs[a].ext.size()) return 0; a = archs[a].ext[f - 1]; } return a < 0 ? 0 : obj_carga(a, p); }
@@ -214,11 +215,11 @@ void mundo_inicia()
     kWS = clase("UnityEngine.WaitForSeconds"); kEF = clase("UnityEngine.WaitForEndOfFrame"); kFU = clase("UnityEngine.WaitForFixedUpdate"); kCo = clase("UnityEngine.Coroutine"); gc_gancho = marcaTodo;
     escena_carga("Main", false);
 }
-void mundo_paso(float dt)
+void precarga_paso(); void mundo_paso(float dt)
 {
     if (!pidE.empty()) { std::vector<PidE> v; v.swap(pidE); for (auto& p : v) escenaYa(p); }
     reloj.marco++; reloj.udt = dt; reloj.ut += dt; if (dt > .1f) dt = .1f; reloj.dt = dt * reloj.esc; reloj.t += reloj.dt; reloj.suave = reloj.suave * .8f + reloj.dt * .2f; entrada_paso(); empieza(); static float ac; ac += reloj.dt; float gdt = reloj.dt; while (ac >= reloj.fdt) { ac -= reloj.fdt; reloj.dt = reloj.fdt; fase(2, M_FixedUpdate); corFase(4); reloj.dt = gdt; }
-    fase(0, M_Update); corFase(1); obj_vacia_cola(); dir_paso(reloj.dt); anim_paso(reloj.dt, reloj.udt); fase(1, M_LateUpdate); lienzos_coloca(); Llama::s0((void*)MU_Canvas_SendWillRenderCanvases); part_paso(reloj.dt); son_paso(reloj.udt); dibuja_todo(); corFase(3); limpia();
+    fase(0, M_Update); corFase(1); obj_vacia_cola(); dir_paso(reloj.dt); anim_paso(reloj.dt, reloj.udt); fase(1, M_LateUpdate); lienzos_coloca(); Llama::s0((void*)MU_Canvas_SendWillRenderCanvases); part_paso(reloj.dt); son_paso(reloj.udt); dibuja_todo(); corFase(3); precarga_paso(); limpia();
 }
 // --- UnityEngine.Object
 NAT(void, N_UnityEngine_Object__DestroyImmediate_2, Obj* a, uint8_t) { if (Nat* n = nat(a)) borraYa(n); }
@@ -230,8 +231,8 @@ NAT(Obj*, N_UnityEngine_Object__FindObjectsOfType_2, Obj* t, uint8_t inac) { Kla
 NAT(Obj*, N_UnityEngine_Object__GetName_1, Obj* a) { Nat* n = natNC(a); return il_cad(n->cls != 1 && n->cls != 114 && n->cls != 0 && n->nom.empty() && ((Comp*)n)->go && (n->cls == 4 || n->cls == 224 || n->cls == 212 || n->cls == 222 || n->cls == 223 || n->cls == 225 || n->cls == 198 || n->cls == 82 || n->cls == 95 || n->cls == 20) ? ((Comp*)n)->go->nom : n->cls == 114 && ((Guion*)n)->go ? ((Guion*)n)->go->nom : n->nom); }
 NAT(void, N_UnityEngine_Object__SetName_2, Obj* a, Obj* s) { Nat* n = natNC(a); if (n->cls == 114 && ((Guion*)n)->go) n = ((Guion*)n)->go; else if (n->cls == 4 || n->cls == 224) n = ((Trans*)n)->go; n->nom = u8(s); }
 NAT(int32_t, N_UnityEngine_Object__GetOffsetOfInstanceIDInCPlusPlusObject_0) { static Nat x; return (char*)&x.id - (char*)&x; }
-NAT(Obj*, N_UnityEngine_Object__Internal_CloneSingleWithParent_3, Obj* a, Obj* p, uint8_t w) { return man(copia(natNC(a), (Trans*)nat(p), w)); }
-NAT(Obj*, N_UnityEngine_Object__Internal_CloneSingle_1, Obj* a) { return man(copia(natNC(a), 0, false)); }
+NAT(Obj*, N_UnityEngine_Object__Internal_CloneSingleWithParent_3, Obj* a, Obj* p, uint8_t w) { double q = ahora(); Obj* r = man(copia(natNC(a), (Trans*)nat(p), w)); copT += ahora() - q; copN++; return r; }
+NAT(Obj*, N_UnityEngine_Object__Internal_CloneSingle_1, Obj* a) { double q = ahora(); Obj* r = man(copia(natNC(a), 0, false)); copT += ahora() - q; copN++; return r; }
 NAT(Obj*, N_UnityEngine_Object__ToString_1, Obj* a) { Nat* n = nat(a); return il_cad((n ? u8(N_UnityEngine_Object__GetName_1(a)) : "null") + " (" + a->k->full + ")"); }
 NAT(void, N_UnityEngine_Object__set_hideFlags_1, Obj* a, int32_t f) { natNC(a)->ocultar = f; } NAT(int32_t, N_UnityEngine_Object__get_hideFlags_0, Obj* a) { return natNC(a)->ocultar; }
 NAT(void, N_UnityEngine_ScriptableObject__CreateScriptableObject_1, Obj* a) { if (PTR(a)) return; Guion* g = new Guion; g->cls = 114; g->k = a->k; g->ms = mensajes(a->k); g->m = a; g->despierto = true; nat_alta(g); PTR(a) = (intptr_t)g; }

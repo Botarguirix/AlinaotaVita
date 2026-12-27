@@ -73,6 +73,7 @@ int main()
 #ifdef PRUEBAS
     if (arch_lee(ruta_datos + "/pruebas.txt", t)) { int r = pruebas(&base, ruta_datos + "/ref"); registro("pruebas %d\n", r); sceKernelExitProcess(0); }
     if (arch_lee(ruta_datos + "/guion.txt", t)) guion_lee(t);
+    extern double aviso_lento; aviso_lento = .02;
 #endif // la version para jugar a mano no tiene guiones, recorridos ni botones automaticos
     SceKernelFreeMemorySizeInfo m; m.size = sizeof m; sceKernelGetFreeMemorySize(&m); registro("[memoria] libre RAM %d MiB, VRAM %d MiB, continua %d MiB\n", m.size_user >> 20, m.size_cdram >> 20, m.size_phycont >> 20);
     // vitaGL solo se queda con 40 MiB de RAM: reservar mas cuesta arranque y no hace falta

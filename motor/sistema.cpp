@@ -175,7 +175,7 @@ NAT(uint8_t, N_MWUtil_FileSystem__MWUtil_IFileSystem_FileExists_1, Obj*, Obj* p)
 NAT(Obj*, N_MWUtil_FileSystem__MWUtil_IFileSystem_GetFiles_1, Obj*, Obj* p) { auto v = arch_lista(rut(p)); Obj* a = il_newarr(KStrArr, v.size()); for (size_t i = 0; i < v.size(); i++) { Obj* s = il_cad(v[i]); AD(a, Obj*)[i] = s; } return a; }
 NAT(Obj*, N_MWUtil_FileSystem__MWUtil_IFileSystem_LoadBytes_1, Obj*, Obj* p) { std::string s; return arch_lee(rut(p), s) ? bytes(s) : 0; }
 NAT(Obj*, N_MWUtil_FileSystem__MWUtil_IFileSystem_LoadText_1, Obj*, Obj* p) { std::string s; return arch_lee(rut(p), s) ? texto(s) : 0; }
-NAT(void, N_MWUtil_FileSystem__MWUtil_IFileSystem_SaveText_2, Obj*, Obj* p, Obj* t) { if (!arch_guarda(rut(p), u8(t))) registro("[grave] no se pudo guardar %s\n", rut(p).c_str()); }
+double ahora(), guarda_t; NAT(void, N_MWUtil_FileSystem__MWUtil_IFileSystem_SaveText_2, Obj*, Obj* p, Obj* t) { double q = ahora(); if (!arch_guarda(rut(p), u8(t))) registro("[grave] no se pudo guardar %s\n", rut(p).c_str()); guarda_t += ahora() - q; }
 NAT(Obj*, N_MWUtil_FileLoaderWWW__GetStreaingAssetBytes_1, Obj*, Obj* p) { std::string s; return arch_lee(ruta_datos + "/" + u8(p), s) ? bytes(s) : 0; }
 NAT(Obj*, N_MWUtil_FileLoaderWWW__GetStreaingAssetText_1, Obj*, Obj* p) { std::string s; return arch_lee(ruta_datos + "/" + u8(p), s) ? texto(s) : 0; }
 

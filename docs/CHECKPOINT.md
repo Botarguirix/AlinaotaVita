@@ -8,7 +8,7 @@
 
 ## Siguientes pasos
 1. El usuario juega con «Alina of the Arena» en la Vita 79: sonido, toque, textos (si se leen bien, para decidir el tamaño de texto), fluidez.
-2. Mirar el parón al entrar en combate (≈1 s) y los picos de 60–130 ms en las primeras animaciones.
+2. Medir en la Vita el parón al entrar en combate y los guardados tras el arreglo del 27-12: la versión PRUEBAS anota cada cuadro de más de 20 ms (`[lento]`: imágenes, objetos, copias, guardar, limpieza). En PC: `LENTO=ms`, `IMAGENES=1`.
 3. Instalar la versión del 27-12 (pedir permiso y reservar).
 
 ## Consolas y tareas
