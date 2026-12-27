@@ -3,13 +3,13 @@
 - **Fecha:** 27-12-2026.
 - **Versiones:** `bash tools/vita.sh` crea `build/vita/alina.vpk` (jugar a mano, ALIN00001, sin guiones ni robot) y `build/vita/alina_pruebas.vpk` (ALIN00002 «Alina PRUEBAS», lee `guion.txt`/`pruebas.txt`, guardado en `guardado_pruebas`). Las dos instaladas en la Vita 79, con las 15 letras en `ux0:data/alina/fuentes`.
 - **Tirón del combate:** lo causaba el robot de pruebas (un cuadro de 35 ms cada 30). Sin él se espera 60; falta que el usuario lo confirme jugando.
-- **27-12:** las ocho clases probadas en PC (`tools/clases.sh "0 1 2 3" [cuadros]`) y registro sin líneas repetidas (menos escritura en la tarjeta). Los dos VPK compilados con esto; **falta instalarlos**: en la Vita 79 sigue la versión del 25-12.
+- **27-12:** instaladas en la Vita 79 las dos versiones nuevas (ALIN00001 y ALIN00002). Copia de las partidas del usuario en `work/copia_vita79_1227`. Combate a 60 fps medido (`work/medidas/vita79_c..e.txt`). El guardado de pruebas anterior quedó en `guardado_pruebas_hasta2512`.
 - **A medias:** nada.
 
 ## Siguientes pasos
-1. El usuario juega con «Alina of the Arena» en la Vita 79: sonido, toque, textos (si se leen bien, para decidir el tamaño de texto), fluidez.
-2. Medir en la Vita el parón al entrar en combate y los guardados tras el arreglo del 27-12: la versión PRUEBAS anota cada cuadro de más de 20 ms (`[lento]`: imágenes, objetos, copias, guardar, limpieza). En PC: `LENTO=ms`, `IMAGENES=1`.
-3. Instalar la versión del 27-12 (pedir permiso y reservar).
+1. El usuario juega con «Alina of the Arena» en la Vita 79: sonido, toque, textos (para decidir el tamaño), fluidez.
+2. Limpieza de memoria: para un cuadro de ~88 ms (una vez cada bastante rato); ver si puede repartirse o hacerse en un momento quieto. Aviso de tutorial a 47–52.
+3. Medir a 500/222 cuando el usuario suba los relojes.
 
 ## Consolas y tareas
 Ninguna reservada ni en marcha. En la Vita 79 no queda ningún guion activo.
@@ -20,3 +20,5 @@ Ninguna reservada ni en marcha. En la Vita 79 no queda ningún guion activo.
 - Tras tocar la pantalla (o usar el puntero en una prueba), el primer botón solo recupera la selección.
 - La Vita 76 responde con `~/wsl-agent-rivals.sh`; la 79 con `~/wsl-agent-luna79.sh`.
 - El atajo del juego para saltar combates también salta al jefe secreto: para pelearlo, `FINAL=1` en `tools/robots.sh`.
+
+- Para entrar a pelear en un guion: `1100 clic izq 480 478` (botón «Pelea» del mapa inicial); el robot puede quedarse en el mapa. Las capturas `.rgba` se convierten con `-pix_fmt rgb0` y `vflip`.
