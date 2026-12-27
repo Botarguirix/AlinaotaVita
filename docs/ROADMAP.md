@@ -11,7 +11,7 @@ Actualizado: 25-12-2026. **Menú, mapa y primer combate funcionan en la Vita rea
 | H1 · Motor y traductor | El código del juego compila y corre fuera de Unity | 🖥️ hecho (606 de 648 funciones del motor) |
 | H2 · Primer combate en la consola | Menú, mapa y un turno en la Vita | ✅ hecho (24-12) |
 | H3 · Fluidez | 60 fps en mapa, combate y menús, a 333/111 | ✅ en menú, dificultad, mapa y combate (25-12). Quedan el cartel del tutorial (52), los cambios de pantalla (44–56) y las pantallas sin medir: tienda, descanso, jefes |
-| H4 · Juego entero en PC y Vita3K | Tutorial, eventos, tienda, jefes, 3 arenas, final, guardar y continuar, idiomas | 🖥️ recorrido hasta el final, guardar/continuar, los tres campeones y el jefe secreto vencidos peleando (PC); ⬜ todas las clases |
+| H4 · Juego entero en PC y Vita3K | Tutorial, eventos, tienda, jefes, 3 arenas, final, guardar y continuar, idiomas | 🖥️ recorrido hasta el final, guardar/continuar, los tres campeones y el jefe secreto vencidos peleando (PC), las ocho clases peleando en la primera arena (PC) |
 | H5 · Juego entero en la Vita | Una partida completa sin cierres, sonido oído, suspender y volver | ⬜ |
 | H6 · Extras | Táctil, menú MODS con fuentes y tamaño de texto, logros | ✅ MODS visto en la Vita; 🖥️ logros en MODS y toque; ⬜ toque con el dedo, tamaño de texto (en espera de que el usuario diga si se lee bien) |
 | H7 · Publicar | Convertidor en PC, icono y LiveArea | ⬜ |
@@ -81,7 +81,8 @@ Ninguno visible. Atajos exactos (25-12): no se pinta lo totalmente transparente 
 ## Fase 4 — Juego completo en Vita3K
 - ⬜ Tutorial, eventos, tienda, mejoras y jefes: en PC abren tutorial, tienda, descanso, meditación y mejoras; en una partida el campeón se saltó, no se combatió
 - 🖥️ Las tres arenas y el final normal, saltando combates (PC y Vita3K, 25-12: arena final en el cuadro 24.000 de 45.000, sin cierres, y el juego vuelve al menú)
-- ⬜ Todas las clases, cartas, objetos y dificultades
+- 🖥️ 27-12: las ocho clases (Esclava, Guerrera, Mercenaria, Bandida, Cazadora, Piromante, Samurái y Desposeída) se eligen, empiezan y pelean con sus cartas: 70.000 cuadros cada una en PC (`tools/clases.sh`), sin cierres ni atascos, en la primera arena. ⬜ Todas las cartas, objetos y dificultades
+- 🖥️ 27-12: «Terminar turno» pide mantener X si aún quedan cartas jugables (es del juego). Si el combate acaba mientras se mantiene, el juego original repite un error interno en cada cuadro; no afecta a la partida, pero en la Vita se escribía en la tarjeta cada vez: ahora se anota tres veces. ⬜ Verlo en la Vita
 - 🖥️ 25-12: guardar y continuar (PC y Vita3K): mismo mapa, vida y peleas ganadas. El juego guarda al completar cada casilla, no antes de la primera
 - 🖥️ Español, inglés, japonés, coreano y ruso vistos en PC. 🖥️ Alemán y chino tradicional vistos en las partidas automáticas. ⬜ Chino simplificado
 - ⬜ Partida completa de principio a fin sin saltar ni ayudas
