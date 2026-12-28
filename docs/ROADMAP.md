@@ -39,7 +39,8 @@ Actualizado: 25-12-2026. **Menú, mapa y primer combate funcionan en la Vita rea
 
 - ⬜ Regla común: aviso en pantalla al conseguir un logro
 - 🖥️ 27-12: pantalla de controles (botón CONTROLES del menú), ayudas de L2/R2 como SELECT + L/R y sin botón de abrir carpeta en el historial. ⬜ Verlo en la Vita
-- ⬜ Conversor de datos dentro del VPK, desde los archivos originales (`conocimiento/24`)
+- 🖥️ 27-12: el VPK convierte los datos en la consola desde los archivos originales (`ux0:data/alina/game/`). Vita3K: conversión completa (~10 min) y menú principal; `juego.pak` y letras idénticos a los del PC. ⬜ Probarlo en la Vita (tiempo y memoria reales)
+- ⬜ Comprobar el espacio libre antes de convertir: `vita-elf-create` se cae (corrupción de memoria suya) al añadir la llamada; hoy avisa al fallar una escritura
 - ⬜ Regla común: pantalla de carga con imagen y versión del juego
 
 ## Cambios respecto al original

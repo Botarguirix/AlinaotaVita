@@ -42,7 +42,11 @@ El resto de huellas está en [VIABILIDAD](docs/VIABILIDAD.md).
 PS Vita con HENkaku/Enso y `libshacccg.suprx`. Subir los relojes es decisión tuya: da más calor y desgaste.
 
 ### Instalación
-Aún no hay descarga. Hoy hay que compilarlo.
+Aún no hay descarga: el VPK se compila en tu PC (lleva código traducido del juego, no se comparte). Los datos **los prepara la propia consola**:
+1. Instala el VPK.
+2. Copia de tu carpeta de Steam a `ux0:data/alina/game/` estas dos carpetas: `Alina of the Arena_Data` y `Localization`.
+3. Abre el juego. La primera vez comprueba la copia y convierte los datos (unos 10 minutos en Vita3K; en la consola **sin medir**). Hacen falta unos 220 MB libres además de la copia.
+4. Cuando llegues al menú ya puedes borrar `ux0:data/alina/game/`.
 
 ### Controles
 | Botón | Acción |
@@ -57,12 +61,14 @@ Aún no hay descarga. Hoy hay que compilarlo.
 | SELECT + L / R | Equipo izquierdo / derecho |
 | Táctil | Un dedo, ratón; dos dedos, clic derecho (sin probar) |
 
+Dentro del juego, el botón **CONTROLES** del menú principal muestra esta tabla.
+
 La imagen se rehace con `python -I tools/make_controls.py`.
 
 ### Compilar
 Hacen falta VitaSDK con vitaGL, .NET SDK, Python con UnityPy, y MSYS2 con SDL2 para la versión de PC.
-1. Preparar los datos: [DATA](docs/DATA.md).
-2. `tools/pc.sh O1` (PC) o `tools/vita.sh` (Vita).
+1. Para la versión de PC, preparar los datos: [DATA](docs/DATA.md) (la de Vita los prepara sola).
+2. `tools/pc.sh O1` (PC) o `tools/vita.sh` (Vita; necesita además las fuentes libres de `_VitaComun/recursos/fuentes`).
 3. Pruebas: [TESTING](docs/TESTING.md).
 
 ### Créditos
@@ -84,5 +90,7 @@ Autores de *Alina of the Arena* · VitaSDK · vitaGL (Rinnegatamante) · Vita3K 
 **Required Steam version:** App ID 1668690, version 1.2.2, build 20395701 (hashes in [VIABILIDAD](docs/VIABILIDAD.md)).
 
 **Controls:** D-pad / left stick navigate · ✕ accept · ◯ cancel · □ view card · △ use item / view upgrade · L/R top panels · right stick panels · START view arena · SELECT+L/R left/right gear · touch = mouse (untested).
+
+**Install:** copy `Alina of the Arena_Data` and `Localization` from your Steam folder to `ux0:data/alina/game/`; the console converts them on first run (about 10 minutes in Vita3K, not yet timed on hardware).
 
 **Build:** prepare data ([DATA](docs/DATA.md)), then `tools/pc.sh O1` (PC) or `tools/vita.sh` (Vita).

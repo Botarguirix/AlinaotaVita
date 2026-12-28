@@ -58,6 +58,7 @@ static bool desempaca()
     }
     sceIoClose(f); registro("[paquete] %d de %u archivos en %.1f s\n", hechos, n, (sceKernelGetSystemTimeWide() - t0) * 1e-6); if (ok) sceIoRemove(r.c_str()); return ok;
 }
+bool prepara_datos(const std::string& ruta, bool espanol);
 int main()
 {
     void* base; ruta_datos = "ux0:data/alina"; ruta_guardado = "ux0:data/alina/guardado";
@@ -80,5 +81,6 @@ int main()
     int q = m.size_user - (40 << 20); vglInitWithCustomThreshold(0, pantW, pantH, q > 0 ? q : 0, 0, m.size_phycont, 0, SCE_GXM_MULTISAMPLE_NONE); sceKernelGetFreeMemorySize(&m); registro("[memoria] tras graficos: RAM %d MiB, VRAM %d MiB\n", m.size_user >> 20, m.size_cdram >> 20);
     // Cerrar el logo de vitaGL antes de crear sombreadores: usa otro contexto grafico y, si se solapan, Vita3K deja de dibujar
     for (int k = 0; k < 3; k++) { glClearColor(0, 0, 0, 1); glClear(GL_COLOR_BUFFER_BIT); glViewport(0, 0, pantW, pantH); vglSwapBuffers(GL_FALSE); }
+    { extern int idioma_sistema; if (!prepara_datos(ruta_datos, idioma_sistema == 34)) sceKernelExitProcess(0); }
     int r = juego(&base, 0); registro("[fin] %d\n", r); sceKernelExitProcess(0); return 0;
 }

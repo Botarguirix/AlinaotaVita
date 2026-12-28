@@ -25,3 +25,10 @@ Ninguna reservada ni en marcha. En la Vita 79 no queda ningún guion activo.
 - **27-12 (tarde):** instalada en la 79 la versión con botones de PlayStation (partidas copiadas a `work/copia_vita79_1227b`). ⬜ Sin ver en la consola: el control remoto dejó de contestar. Quedó `ux0:data/alina/guion.txt` puesto (solo lo lee «Alina PRUEBAS»): renombrarlo a la próxima, y recoger `registro.txt`, `f1/f2.bmp.rgba`. Guardado de pruebas anterior en `guardado_pruebas_2712`.
 - **27-12 (noche):** botón LOGROS en el menú principal (`motor/mods.cpp`) e iconos PS sin «ver atajos». VPK compilados 20:40, prueba general bien, **sin instalar** en la Vita. De las reglas comunes faltan: aviso al conseguir un logro (`guias/LOGROS_LOCALES.md`), pantalla de carga con imagen y versión (`conocimiento/26`), letras del sistema.
 - **27-12 (noche, Vita 75 = reserva 62, agente `~/wsl-agent-seasalt.sh`):** instaladas las dos versiones con LOGROS e iconos PS, visto en consola. Allí la copia de partidas previa está en `work/copia_vita75_1227`. Ojo: a veces subir un archivo dice «complete» y no queda; comprobar con `fs list`. La Vita 79 (partidas del usuario) sigue con la versión de las 18 h: falta actualizarla.
+
+## 27-12, conversor en el VPK
+- `motor/conv_*.cpp` + `plataforma/vita_carga.cpp`; en PC `tools/conv.sh` (sin FreeType en el PC: las letras solo se prueban en Vita/Vita3K).
+- Originales en `ux0:data/alina/game/`; convierte si falta `juego.pak`. Vita3K: completo en 635 s, menú principal visto. `juego.pak` idéntico al del PC.
+- Copia de esa prueba en `work/vita3k/fs/ux0/data/alina_convertida`.
+- Pendiente: probar en la Vita (tiempo, memoria), release (el repositorio es PÚBLICO: el VPK no puede ir ahí).
+
