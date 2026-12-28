@@ -30,5 +30,6 @@ Ninguna reservada ni en marcha. En la Vita 79 no queda ningún guion activo.
 - `motor/conv_*.cpp` + `plataforma/vita_carga.cpp`; en PC `tools/conv.sh` (sin FreeType en el PC: las letras solo se prueban en Vita/Vita3K).
 - Originales en `ux0:data/alina/game/`; convierte si falta `juego.pak`. Vita3K: completo en 635 s, menú principal visto. `juego.pak` idéntico al del PC.
 - Copia de esa prueba en `work/vita3k/fs/ux0/data/alina_convertida`.
-- Pendiente: probar en la Vita (tiempo, memoria), release (el repositorio es PÚBLICO: el VPK no puede ir ahí).
+- ✅ 28-12, Vita 75 (333/111): conversión completa en unos 22 min; `juego.pak` idéntico al del PC; menú a 60 fps; RAM usada 229 MiB, VRAM de vitaGL 71 MiB; pantalla de controles vista. En la pantalla de carga, el logo del fondo queda detrás del texto (arreglo pendiente, solo estético).
+- Pendiente: release (el repositorio es PÚBLICO: el VPK no puede ir ahí).
 

@@ -45,7 +45,7 @@ PS Vita con HENkaku/Enso y `libshacccg.suprx`. Subir los relojes es decisión tu
 Aún no hay descarga: el VPK se compila en tu PC (lleva código traducido del juego, no se comparte). Los datos **los prepara la propia consola**:
 1. Instala el VPK.
 2. Copia de tu carpeta de Steam a `ux0:data/alina/game/` estas dos carpetas: `Alina of the Arena_Data` y `Localization`.
-3. Abre el juego. La primera vez comprueba la copia y convierte los datos (unos 10 minutos en Vita3K; en la consola **sin medir**). Hacen falta unos 220 MB libres además de la copia.
+3. Abre el juego. La primera vez comprueba la copia y convierte los datos (unos 22 minutos en la consola, a 333 MHz; no la apagues). Hacen falta unos 220 MB libres además de la copia.
 4. Cuando llegues al menú ya puedes borrar `ux0:data/alina/game/`.
 
 ### Controles
@@ -91,6 +91,6 @@ Autores de *Alina of the Arena* · VitaSDK · vitaGL (Rinnegatamante) · Vita3K 
 
 **Controls:** D-pad / left stick navigate · ✕ accept · ◯ cancel · □ view card · △ use item / view upgrade · L/R top panels · right stick panels · START view arena · SELECT+L/R left/right gear · touch = mouse (untested).
 
-**Install:** copy `Alina of the Arena_Data` and `Localization` from your Steam folder to `ux0:data/alina/game/`; the console converts them on first run (about 10 minutes in Vita3K, not yet timed on hardware).
+**Install:** copy `Alina of the Arena_Data` and `Localization` from your Steam folder to `ux0:data/alina/game/`; the console converts them on first run (about 22 minutes on hardware at 333 MHz; do not turn it off).
 
 **Build:** prepare data ([DATA](docs/DATA.md)), then `tools/pc.sh O1` (PC) or `tools/vita.sh` (Vita).

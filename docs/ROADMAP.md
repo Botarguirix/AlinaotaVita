@@ -38,8 +38,8 @@ Actualizado: 25-12-2026. **Menú, mapa y primer combate funcionan en la Vita rea
 4. Tamaño del texto para la pantalla de 5" y táctil.
 
 - ⬜ Regla común: aviso en pantalla al conseguir un logro
-- 🖥️ 27-12: pantalla de controles (botón CONTROLES del menú), ayudas de L2/R2 como SELECT + L/R y sin botón de abrir carpeta en el historial. ⬜ Verlo en la Vita
-- 🖥️ 27-12: el VPK convierte los datos en la consola desde los archivos originales (`ux0:data/alina/game/`). Vita3K: conversión completa (~10 min) y menú principal; `juego.pak` y letras idénticos a los del PC. ⬜ Probarlo en la Vita (tiempo y memoria reales)
+- 🖥️ 27-12: pantalla de controles (botón CONTROLES del menú), ayudas de L2/R2 como SELECT + L/R y sin botón de abrir carpeta en el historial. ✅ Visto en la Vita 75 (28-12)
+- 🖥️ 27-12: el VPK convierte los datos en la consola desde los archivos originales (`ux0:data/alina/game/`). Vita3K: conversión completa (~10 min) y menú principal; `juego.pak` y letras idénticos a los del PC. ✅ Vita 75 (28-12, 333 MHz): unos 22 min, RAM 229 MiB, VRAM 71 MiB, `juego.pak` idéntico. ⬜ En la pantalla de carga, el logo del fondo estorba al texto
 - ⬜ Comprobar el espacio libre antes de convertir: `vita-elf-create` se cae (corrupción de memoria suya) al añadir la llamada; hoy avisa al fallar una escritura
 - ⬜ Regla común: pantalla de carga con imagen y versión del juego
 
