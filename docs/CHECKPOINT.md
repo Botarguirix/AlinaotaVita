@@ -22,3 +22,4 @@ Ninguna reservada ni en marcha. En la Vita 79 no queda ningún guion activo.
 - El atajo del juego para saltar combates también salta al jefe secreto: para pelearlo, `FINAL=1` en `tools/robots.sh`.
 
 - Para entrar a pelear en un guion: `1100 clic izq 480 478` (botón «Pelea» del mapa inicial); el robot puede quedarse en el mapa. Las capturas `.rgba` se convierten con `-pix_fmt rgb0` y `vflip`.
+- **27-12 (tarde):** instalada en la 79 la versión con botones de PlayStation (partidas copiadas a `work/copia_vita79_1227b`). ⬜ Sin ver en la consola: el control remoto dejó de contestar. Quedó `ux0:data/alina/guion.txt` puesto (solo lo lee «Alina PRUEBAS»): renombrarlo a la próxima, y recoger `registro.txt`, `f1/f2.bmp.rgba`. Guardado de pruebas anterior en `guardado_pruebas_2712`.
