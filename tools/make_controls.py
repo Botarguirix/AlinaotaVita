@@ -93,3 +93,39 @@ d.rounded_rectangle((65, 1000, 1735, 1080), radius=22, fill=(214, 228, 240))
 d.text((900, 1040), 'SELECT + L  ·  Equipo izquierdo / Left gear          SELECT + R  ·  Equipo derecho / Right gear', font=font(26, True), fill=INK, anchor='mm')
 img.save(OUT, optimize=True)
 print('->', os.path.normpath(OUT))
+
+
+# --- Pantalla de controles que se abre desde el menu del juego (960x544, letra grande para 5"). Solo dibujo propio.
+def pantalla(idioma, titulo, filas_a, filas_b, pie):
+    import struct
+    im = Image.new('RGB', (960, 544), (16, 13, 14)); g = ImageDraw.Draw(im)
+    g.text((480, 40), titulo, font=font(34, True), fill=(240, 236, 228), anchor='mm')
+    g.line((300, 68, 660, 68), fill=(110, 90, 84), width=2)
+    COL = {'✕': (130, 170, 245), '○': (235, 110, 110), '□': (220, 150, 210), '△': (90, 200, 170)}
+    for x0, filas in ((30, filas_a), (500, filas_b)):
+        y = 100
+        for boton, texto in filas:
+            g.rounded_rectangle((x0, y - 21, x0 + 150, y + 21), radius=10, fill=(52, 44, 46), outline=(120, 100, 94), width=2)
+            sim = boton in COL
+            g.text((x0 + 75, y), boton, font=ImageFont.truetype(SYM, 28) if sim else font(19, True), fill=COL.get(boton, (245, 240, 232)), anchor='mm')
+            g.text((x0 + 166, y), texto, font=font(22), fill=(228, 222, 212), anchor='lm')
+            y += 52
+    g.text((480, 514), pie, font=font(19), fill=(170, 160, 150), anchor='mm')
+    arte = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'plataforma', 'arte')
+    px = im.convert('RGBA').transpose(Image.FLIP_TOP_BOTTOM).tobytes()      # el motor lee de abajo arriba
+    open(os.path.join(arte, f'controles_{idioma}.tex'), 'wb').write(struct.pack('<4sIIII', b'ATEX', 960, 544, 32, len(px)) + px)
+    im.save(os.path.join(arte, f'controles_{idioma}.png'), optimize=True)
+
+
+pantalla('es', 'CONTROLES',
+    [('CRUCETA', 'Moverse'), ('STICK IZQ.', 'Moverse y desplazar'), ('✕', 'Aceptar / jugar carta'), ('○', 'Cancelar / volver'),
+     ('□', 'Ver carta y palabras'), ('△', 'Usar objeto / ver mejora'), ('START', 'Ver la arena')],
+    [('L', 'Panel de arriba izquierdo'), ('R', 'Panel de arriba derecho'), ('SELECT + L', 'Equipo izquierdo'), ('SELECT + R', 'Equipo derecho'),
+     ('STICK DER.', 'Equipo, objetos y panel'), ('1 DEDO', 'Tocar (como el ratón)'), ('2 DEDOS', 'Clic derecho')],
+    'Pulsa cualquier botón o toca la pantalla para volver')
+pantalla('en', 'CONTROLS',
+    [('D-PAD', 'Navigate'), ('LEFT STICK', 'Navigate and scroll'), ('✕', 'Accept / play card'), ('○', 'Cancel / back'),
+     ('□', 'View card keywords'), ('△', 'Use item / view upgrade'), ('START', 'View the arena')],
+    [('L', 'Top-left panel'), ('R', 'Top-right panel'), ('SELECT + L', 'Left gear'), ('SELECT + R', 'Right gear'),
+     ('RIGHT STICK', 'Gear, items and panel'), ('1 FINGER', 'Touch (like a mouse)'), ('2 FINGERS', 'Right click')],
+    'Press any button or touch the screen to go back')

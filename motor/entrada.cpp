@@ -20,7 +20,7 @@ static void llama(Acc* a, std::vector<Obj*>& v) { for (size_t i = 0; i < v.size(
 void entrada_lee(EstEnt&); 
 void entrada_paso()
 {
-    antes = ent; ent.rueda = 0; ent.tec.clear(); entrada_lee(ent); if (ent.bot & B_SELECT) { if (ent.bot & B_L) ent.bot = (ent.bot & ~(B_L | B_SELECT)) | B_LT; if (ent.bot & B_R) ent.bot = (ent.bot & ~(B_R | B_SELECT)) | B_RT; }
+    antes = ent; ent.rueda = 0; ent.tec.clear(); entrada_lee(ent); void controles_entrada(EstEnt&); controles_entrada(ent); if (ent.bot & B_SELECT) { if (ent.bot & B_L) ent.bot = (ent.bot & ~(B_L | B_SELECT)) | B_LT; if (ent.bot & B_R) ent.bot = (ent.bot & ~(B_R | B_SELECT)) | B_RT; }
     size_t n = accs.size(); std::vector<Acc*> v(accs); for (size_t i = 0; i < n; i++) { Acc* a = v[i]; if (std::find(accs.begin(), accs.end(), a) == accs.end()) continue; a->disp = false; if (!a->act) continue; V2 q = valor(ent, a); bool on = a->tipo == 1 ? mag(q) >= (a->puls ? .14f : .25f) : mag(q) > 0, cam = q.x != a->v.x || q.y != a->v.y; a->v = q; if (a->tipo == 2) { if (cam) { a->disp = true; llama(a, a->per); } } else if (on && !a->puls) { a->puls = true; a->disp = true; llama(a, a->ini); llama(a, a->per); } else if (!on && a->puls) { a->puls = false; llama(a, a->can); } else if (on && cam && a->tipo == 0) { a->disp = true; llama(a, a->per); } }
 }
 void ent_marca() { for (Acc* a : accs) { gc_marca(a->o); for (auto* l : { &a->ini, &a->per, &a->can }) for (Obj* o : *l) gc_marca(o); } for (auto& m : mapO) gc_marca(m.first); }

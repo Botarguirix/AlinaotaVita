@@ -39,3 +39,4 @@ tools/local.env
 .vs/
 .vscode/
 *.pyc
+plataforma/arte/*.tex

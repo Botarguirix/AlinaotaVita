@@ -40,6 +40,7 @@ static const char* LOGROS[][3] = {
 static const int NLOGROS = sizeof LOGROS / sizeof *LOGROS;
 static bool verLogros, esLogro;
 static bool enEspanol() { auto* m = (T_Survivor_MainController*)s_T_Survivor_MainController.f0_instance; Obj* l = m && m->f52_optionInfo ? ((T_Survivor_OptionInfo*)m->f52_optionInfo)->f0_localization : nullptr; return l && u8(l) == "esp"; }
+void controles_abre(bool); static void abreControles(Obj*) { controles_abre(enEspanol()); }
 static void abreLogros(Obj* ctrl) { verLogros = true; m_UIMainMenuController_OnSteamWorkshopClick_06aa2a88(ctrl); }
 static Obj* boton(T_Survivor_UIMainMenuView* v, Obj* texto, Obj* accion)
 {
@@ -48,7 +49,7 @@ static Obj* boton(T_Survivor_UIMainMenuView* v, Obj* texto, Obj* accion)
 NAT(Obj*, N_Survivor_UIMainMenuView__SetButton_2, Obj* v, Obj* texto, Obj* accion)
 {
     auto* view = (T_Survivor_UIMainMenuView*)v; auto* d = (T_System_Delegate*)accion;
-    if (d && d->f0_method_ptr == (intptr_t)&m_UIMainMenuController_OnCreditClick_aad247cc) boton(view, il_cad(enEspanol() ? "LOGROS" : "ACHIEVEMENTS"), il_newdel(&K_T_System_Action, d->f2_m_target, (intptr_t)&abreLogros, false));
+    if (d && d->f0_method_ptr == (intptr_t)&m_UIMainMenuController_OnCreditClick_aad247cc) boton(view, il_cad(enEspanol() ? "LOGROS" : "ACHIEVEMENTS"), il_newdel(&K_T_System_Action, d->f2_m_target, (intptr_t)&abreLogros, false)), boton(view, il_cad(enEspanol() ? "CONTROLES" : "CONTROLS"), il_newdel(&K_T_System_Action, d->f2_m_target, (intptr_t)&abreControles, false));
     return boton(view, texto, accion);
 }
 static void fila(Obj* v, const std::string& t, bool on, bool conCasilla)
@@ -88,6 +89,8 @@ static void iconos()
 {
     static bool hecho; auto* m = (T_Survivor_MainController*)s_T_Survivor_MainController.f0_instance; if (hecho || !m || !m->f35_isInit || !m->f52_optionInfo || !m->f30_naviCtrl) return; hecho = true;
     auto* o = (T_Survivor_OptionInfo*)m->f52_optionInfo; o->f14_forceUseGamepadIcon = 2; m_NavigationController_UpdateForceUseGamepadIcon_39c67155(m->f30_naviCtrl, 2);
+    // La Vita no tiene L2 ni R2: sus ayudas pasan a decir SELECT + L o R
+    if (Obj* db = m->f26_psDB) { for (auto& q : { std::make_pair("leftTrigger", "leftShoulder"), std::make_pair("rightTrigger", "rightShoulder") }) { auto* d = (T_MWUtil_NavigationReplaceTextData*)m_NavigationReplaceTextDatabase_GetData_0693c75a(db, il_cad(q.first)); auto* h = (T_MWUtil_NavigationReplaceTextData*)m_NavigationReplaceTextDatabase_GetData_0693c75a(db, il_cad(q.second)); if (d && h && h->f1_value) d->f1_value = il_cad(("SELECT+" + u8(h->f1_value)).c_str()); } }
     // la version anterior encendio «ver atajos» una vez: se deshace
     std::string t; if (!arch_lee(ruta_guardado + "/iconos.ini", t) || t.compare(0, 10, "encendidos")) return; arch_guarda(ruta_guardado + "/iconos.ini", "corregido\n");
     o->f4_isShowHotkey = 0; m_NavigationController_UpdateHotkeyVisible_cb54c048(m->f30_naviCtrl, 0); m_SaveGameController_SaveOptionInfo_825cb4ba(m->f2_saveGameCtrl, m->f52_optionInfo);
@@ -104,6 +107,8 @@ static void ayudas()
 }
 void mods_fin() { iconos(); ayudas(); if (version >= 0) sin_fps(); if (version >= 0 && s_T_Survivor_MainController.f0_instance) ((T_Survivor_MainController*)s_T_Survivor_MainController.f0_instance)->f38_buildVersion = version; version = -1; }
 NAT(uint8_t, N_MWUtil_SteamUtilsHelper__IsSteamRunningOnSteamDeck_0, Obj*) { auto* m = (T_Survivor_MainController*)s_T_Survivor_MainController.f0_instance; if (m && version < 0) { version = m->f38_buildVersion; m->f38_buildVersion = 6; } return 0; }
+// Historial de partidas: el boton de abrir la carpeta no tiene a donde ir en la consola
+NAT(uint8_t, N_Survivor_UIHistoryController__IsShowOpenFolderBtn_1, Obj*, Obj*) { return 0; }
 // Menu principal: fuera los botones de Steam y Discord, que en la consola no llevan a ningun sitio
 NAT(void, N_Survivor_UIMainMenuView__SetLanguageCallback_1, Obj* v, Obj* f) { auto* m = (T_Survivor_UIMainMenuView*)v; m_UIButton_SetCallback_89354374(m->f2_languageBtn, f); for (Obj* b : { m->f7_discordBtn, m->f8_steamBtn }) if (b) m_GameObject_SetActive_a6a3f849(m_Component_get_gameObject_99b1369f(b), 0); }
 // Logros: sin Steam, se apuntan en guardado/logros.txt (los nombres de Steam no vienen en el juego)

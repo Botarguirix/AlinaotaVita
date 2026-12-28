@@ -38,6 +38,8 @@ Actualizado: 25-12-2026. **Menú, mapa y primer combate funcionan en la Vita rea
 4. Tamaño del texto para la pantalla de 5" y táctil.
 
 - ⬜ Regla común: aviso en pantalla al conseguir un logro
+- 🖥️ 27-12: pantalla de controles (botón CONTROLES del menú), ayudas de L2/R2 como SELECT + L/R y sin botón de abrir carpeta en el historial. ⬜ Verlo en la Vita
+- ⬜ Conversor de datos dentro del VPK, desde los archivos originales (`conocimiento/24`)
 - ⬜ Regla común: pantalla de carga con imagen y versión del juego
 
 ## Cambios respecto al original
