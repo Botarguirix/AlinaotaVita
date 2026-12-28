@@ -92,7 +92,17 @@ static void iconos()
     std::string t; if (!arch_lee(ruta_guardado + "/iconos.ini", t) || t.compare(0, 10, "encendidos")) return; arch_guarda(ruta_guardado + "/iconos.ini", "corregido\n");
     o->f4_isShowHotkey = 0; m_NavigationController_UpdateHotkeyVisible_cb54c048(m->f30_naviCtrl, 0); m_SaveGameController_SaveOptionInfo_825cb4ba(m->f2_saveGameCtrl, m->f52_optionInfo);
 }
-void mods_fin() { iconos(); if (version >= 0) sin_fps(); if (version >= 0 && s_T_Survivor_MainController.f0_instance) ((T_Survivor_MainController*)s_T_Survivor_MainController.f0_instance)->f38_buildVersion = version; version = -1; }
+// Al volver de la pantalla tactil a los botones, el juego solo repinta las ayudas de la pantalla que habia en ese momento:
+// se repintan al cambiar de modo o de pantalla (y otra vez medio segundo despues, por si aun se estaba montando)
+static void ayudas()
+{
+    auto* m = (T_Survivor_MainController*)s_T_Survivor_MainController.f0_instance; if (!m || !m->f30_naviCtrl) return;
+    auto* nc = (T_MWUtil_NavigationController*)m->f30_naviCtrl; static Obj* antes; static int modo = -1, espera = -1;
+    if (nc->f3_currentReceiver != antes || nc->f1_navigationMode != modo) { antes = nc->f3_currentReceiver; modo = nc->f1_navigationMode; espera = 30; }
+    if (espera >= 0 && (espera == 30 || espera == 0) && antes) ((void(*)(Obj*))il_vt(antes)[5])(antes); // UpdateNavigationView
+    if (espera >= 0) espera--;
+}
+void mods_fin() { iconos(); ayudas(); if (version >= 0) sin_fps(); if (version >= 0 && s_T_Survivor_MainController.f0_instance) ((T_Survivor_MainController*)s_T_Survivor_MainController.f0_instance)->f38_buildVersion = version; version = -1; }
 NAT(uint8_t, N_MWUtil_SteamUtilsHelper__IsSteamRunningOnSteamDeck_0, Obj*) { auto* m = (T_Survivor_MainController*)s_T_Survivor_MainController.f0_instance; if (m && version < 0) { version = m->f38_buildVersion; m->f38_buildVersion = 6; } return 0; }
 // Menu principal: fuera los botones de Steam y Discord, que en la consola no llevan a ningun sitio
 NAT(void, N_Survivor_UIMainMenuView__SetLanguageCallback_1, Obj* v, Obj* f) { auto* m = (T_Survivor_UIMainMenuView*)v; m_UIButton_SetCallback_89354374(m->f2_languageBtn, f); for (Obj* b : { m->f7_discordBtn, m->f8_steamBtn }) if (b) m_GameObject_SetActive_a6a3f849(m_Component_get_gameObject_99b1369f(b), 0); }

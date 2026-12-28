@@ -109,8 +109,8 @@ Botón LOGROS en el menú principal; sin botones de Discord y Steam. Atajos exac
 
 ## Fase 6 — Extras y publicación
 - 🖥️ 25-12: menú MODS con la letra original y las 15 comunes (PC): cambia al momento, se guarda y ningún texto se mueve. Lo que una fuente no trae sigue con la original. 25-12: visto igual en Vita3K, con Ajustes y toque. ✅ Visto en la Vita 76 (se elige la letra y cambia todo). ⬜ Las cuatro del sistema de la Vita; ⬜ tamaño de texto
-- 🖥️ 27-12: logros en su propio botón del menú principal (antes de Créditos), con la lista del juego: 42 filas con lo que hay que hacer, casilla marcada si está conseguido y contador. Guardados en `guardado/logros.txt`. El de «todos» lo da el port al juntar los otros 41. ⬜ Aviso en pantalla al conseguir uno. ⬜ Verlo en la Vita
-- 🖥️ 27-12: botones de PlayStation en pantalla (los trae el juego); salen al usar los botones y se quitan al tocar. L2/R2 son SELECT + L/R. ⬜ Verlos en la Vita
+- ✅ 27-12: logros en su propio botón del menú principal (antes de Créditos), con la lista del juego: 42 filas con lo que hay que hacer, casilla marcada si está conseguido y contador. Guardados en `guardado/logros.txt`. El de «todos» lo da el port al juntar los otros 41. ⬜ Aviso en pantalla al conseguir uno. Visto en la Vita 75
+- ✅ 27-12 (Vita 75): botones de PlayStation en pantalla; salen al usar los botones y se quitan al tocar (al volver se repintan). L2/R2 son SELECT + L/R
 - 🖥️ 27-12: sin enlaces que la Vita no pueda abrir: fuera Discord y Steam del menú principal (no hay de Twitter en el juego). ⬜ Revisar los créditos
 - ⬜ Convertidor en PC para que cada uno use su copia
 - 🖥️ Icono y LiveArea con las imágenes del usuario (`plataforma/arte` → `plataforma/sce_sys`); el 25-12 el usuario decidió que las imágenes sí se suben al repositorio. Botón de inicio con el borde difuminado. ⬜ Verlos en la Vita
@@ -129,6 +129,7 @@ Botón LOGROS en el menú principal; sin botones de Discord y Steam. Atajos exac
 | Versión con MODS, menús, mapa y combate, 25-12-2026 | Vita 76 real | 333/111 | menú y mapa **60**, combate **60** con bajadas cortas a 44–57 en cambios de pantalla y animaciones | 136 MiB libres fuera del juego al arrancar los gráficos | 70 MiB | 0,31 ms | 49/3/1/18 % |
 | Logros y arreglo del jefe, combate, 25-12-2026 | Vita 79 real | 333/111 | **58** de media (un cuadro de 35 ms cada 30: lo causaba el robot de pruebas; el juego solo se espera a 60). Entrada al combate ≈1 s de parón, picos de 60–130 ms en las primeras animaciones, bajadas cortas a 48–50 | memoria del juego 15 MB; imágenes 44 MB; VRAM 70 MiB; sonido 0,3–0,9 ms; núcleos 48–65/3–7/1/15–25 % |
 | Sin parón de imágenes + guardado en segundo plano, 27-12-2026 (versión PRUEBAS) | Vita 79 real | 333/111 | Combate en reposo **60,1**; mapa 58. Entrada al combate: sin parón de 1 s; un cuadro de 120 ms (88 de limpieza de memoria) y varios de 30–80 ms, **0 imágenes leídas**. Aviso de tutorial 47–52. Primer paso al mapa 0,4 s (962 objetos). Arranque 5,3–6,2 s | VRAM 72 MiB; RAM libre tras gráficos 136 MiB; sonido 0,31–0,37 ms; núcleos 39–56/4/6/22 % |
+| Botón LOGROS e iconos PS, 27-12-2026 (versión PRUEBAS) | Vita 75 real | 333/111 | menú, mapa y combate **60**; aviso y entrada al combate sin medir aparte | VRAM 71 MiB; RAM libre tras gráficos 136 MiB; sonido 0,07 ms en reposo; núcleos 48–54/19/17/21–26 % |
 
 Sonido: se mide en % de un núcleo, porque trabaja a ritmo fijo; dividirlo por los cuadros dibujados lo infla cuando los fps bajan (el «1,49 ms» de la primera medida). Descompresión acelerada el 24-12 (mismo resultado, la mitad de tiempo en PC): en la Vita el sonido completo gasta un 25 % menos.
 
