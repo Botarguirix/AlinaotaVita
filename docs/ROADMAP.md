@@ -37,8 +37,11 @@ Actualizado: 25-12-2026. **Menú, mapa y primer combate funcionan en la Vita rea
 3. Arranque: guardar los sombreadores ya compilados (hoy unos 6 s en la Vita).
 4. Tamaño del texto para la pantalla de 5" y táctil.
 
+- ⬜ Regla común: aviso en pantalla al conseguir un logro
+- ⬜ Regla común: pantalla de carga con imagen y versión del juego
+
 ## Cambios respecto al original
-Ninguno visible. Atajos exactos (25-12): no se pinta lo totalmente transparente ni las cámaras que otra borra a continuación ni la arena cuando el fondo del mapa la tapa; el oscurecido de bordes se guarda en una imagen de 128x72; sombreador corto cuando no hay tinte.
+Botón LOGROS en el menú principal; sin botones de Discord y Steam. Atajos exactos (25-12): no se pinta lo totalmente transparente ni las cámaras que otra borra a continuación ni la arena cuando el fondo del mapa la tapa; el oscurecido de bordes se guarda en una imagen de 128x72; sombreador corto cuando no hay tinte.
 
 ## Decisiones del usuario (24-12-2026)
 - Ruta A aprobada: [VIABILIDAD](VIABILIDAD.md)
@@ -106,8 +109,9 @@ Ninguno visible. Atajos exactos (25-12): no se pinta lo totalmente transparente 
 
 ## Fase 6 — Extras y publicación
 - 🖥️ 25-12: menú MODS con la letra original y las 15 comunes (PC): cambia al momento, se guarda y ningún texto se mueve. Lo que una fuente no trae sigue con la original. 25-12: visto igual en Vita3K, con Ajustes y toque. ✅ Visto en la Vita 76 (se elige la letra y cambia todo). ⬜ Las cuatro del sistema de la Vita; ⬜ tamaño de texto
-- 🖥️ 25-12: logros guardados en `guardado/logros.txt` (PC). 🖥️ Se ven al final del menú MODS (PC y Vita3K)
-- 🖥️ 27-12: botones de PlayStation en pantalla (los trae el juego), encendidos de serie una vez, también en partidas empezadas; se apagan en Ajustes. L2/R2 son SELECT + L/R. ⬜ Verlos en la Vita
+- 🖥️ 27-12: logros en su propio botón del menú principal (antes de Créditos), con la lista del juego: 42 filas con lo que hay que hacer, casilla marcada si está conseguido y contador. Guardados en `guardado/logros.txt`. El de «todos» lo da el port al juntar los otros 41. ⬜ Aviso en pantalla al conseguir uno. ⬜ Verlo en la Vita
+- 🖥️ 27-12: botones de PlayStation en pantalla (los trae el juego); salen al usar los botones y se quitan al tocar. L2/R2 son SELECT + L/R. ⬜ Verlos en la Vita
+- 🖥️ 27-12: sin enlaces que la Vita no pueda abrir: fuera Discord y Steam del menú principal (no hay de Twitter en el juego). ⬜ Revisar los créditos
 - ⬜ Convertidor en PC para que cada uno use su copia
 - 🖥️ Icono y LiveArea con las imágenes del usuario (`plataforma/arte` → `plataforma/sce_sys`); el 25-12 el usuario decidió que las imágenes sí se suben al repositorio. Botón de inicio con el borde difuminado. ⬜ Verlos en la Vita
 

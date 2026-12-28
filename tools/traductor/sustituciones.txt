@@ -3,6 +3,8 @@ Survivor.UISteamWorkshopController::UpdateModItems nativo
 Survivor.UISteamWorkshopView::SetItem raiz
 Survivor.UISteamWorkshopView::FreeUsingItems raiz
 Survivor.UIMainMenuView::SetLanguageCallback nativo
+# boton Logros antes de Creditos
+Survivor.UIMainMenuView::SetButton nativo
 MWUtil.SteamSocialHelper::IsAchievementAchieved nativo
 MWUtil.SteamSocialHelper::CompleteAchievement nativo
 MWUtil.SteamSocialHelper::ResetAchievements nativo
