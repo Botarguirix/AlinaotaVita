@@ -25,3 +25,4 @@ bash tools/nombres_prueba.sh > /dev/null
 echo "3/4 y 4/4 Compilando y empaquetando (un buen rato)..."; bash tools/vita.sh > build/vita.log 2>&1 || { grep -E 'error|undefined' build/vita.log | head -15; echo "Fallo: mira build/vita.log"; exit 1; }
 [ -f build/vita/alina.vpk ] || { echo "Fallo: mira build/vita.log"; exit 1; }
 echo; echo "Listo: $PWD/build/vita/alina.vpk"
+echo "Lleva codigo traducido de tu juego (no lo compartas). No lleva datos: los prepara la consola desde tus archivos."

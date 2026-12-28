@@ -118,6 +118,8 @@ Botón LOGROS en el menú principal; sin botones de Discord y Steam. Atajos exac
 - ⬜ Convertidor en PC para que cada uno use su copia
 - 🖥️ Icono y LiveArea con las imágenes del usuario (`plataforma/arte` → `plataforma/sce_sys`); el 25-12 el usuario decidió que las imágenes sí se suben al repositorio. Botón de inicio con el borde difuminado. ⬜ Verlos en la Vita
 
+- ✅ 28-12: `genera_vpk.sh`, herramienta para el VPK personal desde la copia de cada uno (regla común 35). Desde una descarga limpia sale el mismo `eboot.bin` que el probado en la Vita 75. ⬜ Sin probar en otro PC
+
 ## Medidas por build
 | Build | Dónde | Relojes | fps | RAM | VRAM | Audio | Núcleos 0/1/2/3 |
 |---|---|---|---|---|---|---|---|
