@@ -33,3 +33,8 @@ Ninguna reservada ni en marcha. En la Vita 79 no queda ningún guion activo.
 - ✅ 28-12, Vita 75 (333/111): conversión completa en unos 22 min; `juego.pak` idéntico al del PC; menú a 60 fps; RAM usada 229 MiB, VRAM de vitaGL 71 MiB; pantalla de controles vista. En la pantalla de carga, el logo del fondo queda detrás del texto (arreglo pendiente, solo estético).
 - Pendiente: release (el repositorio es PÚBLICO: el VPK no puede ir ahí).
 
+## 28-12, partida con robot y ritmo 60/30
+
+- Ritmo: 60 mientras llegue, 30 con `eglSwapInterval` cuando no (`ritmo()` en `plataforma/vita.cpp`). Visto en la Vita 75. VPK de `build/vita` al día; ⬜ sin instalar el de jugar a mano ni publicar (la 1.0.0 publicada va sin esto).
+- Partida entera con `FACIL=101` en la Vita 79 (ver ROADMAP). En la 79 y la 75 queda instalada «Alina PRUEBAS» sin guion activo.
+

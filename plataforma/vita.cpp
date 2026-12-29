@@ -42,7 +42,20 @@ void plat_medida()
     registro("[nucleos] %.0f %.0f %.0f %.0f %%, relojes %d/%d, vitaGL usa VRAM %d y RAM %d MiB\n", c[0], c[1], c[2], c[3], scePowerGetArmClockFrequency(), scePowerGetGpuClockFrequency(), (int)((vglMemTotal(VGL_MEM_VRAM) - vglMemFree(VGL_MEM_VRAM)) >> 20), (int)((vglMemTotal(VGL_MEM_RAM) - vglMemFree(VGL_MEM_RAM)) >> 20));
 }
 bool plat_sigue() { return !cerrado; }
-void plat_muestra() { vuelcaD = false; if (guion) for (auto& p : pasos) if (p.c == cuadro) { if (p.q == "foto") captura(ruta_datos + "/" + p.a.substr(p.a.rfind('/') + 1) + ".rgba"), registro("[foto] %s\n", p.a.c_str()); else if (p.q == "arbol") vuelca((ruta_datos + "/arbol.txt").c_str()); else if (p.q == "ordenes") vuelcaD = true; else if (p.q == "fin") cerrado = true; } cuadro++; vglSwapBuffers(GL_FALSE); }
+// 60 fps mientras llegue; si la carga aprieta, 30 fijos (decision del usuario, 28-12). La logica usa el tiempo real: la velocidad del juego no cambia.
+// Baja: 6 cuadros tarde en un tramo de 60. Sube: tras 10 s con una media de menos de 11 ms de trabajo y no mas de 1 de cada 10 por encima de 14.
+// Si vuelve a caer enseguida, la siguiente espera se dobla (hasta 160 s) para que no vaya saltando.
+extern int plat_fps;
+static void ritmo()
+{
+    static uint64_t libre, antes, suma; static int tramo, tarde, espera = 300, a60 = 100000; uint64_t t = sceKernelGetSystemTimeWide();
+    int antes_fps = plat_fps;
+    if (plat_fps == 60) { if (antes && t - antes > 20000) tarde++; tramo++; a60++; if (tarde >= 6) { plat_fps = 30; espera = a60 < 600 ? (espera < 4800 ? espera * 2 : espera) : 300; suma = 0; } if (tramo == 60 || tarde >= 6) tramo = tarde = 0; }
+    else { uint64_t w = libre ? t - libre : 0; suma += w; if (w > 14000) tarde++; if (++tramo >= espera) { if (suma / tramo < 11000 && tarde * 10 <= tramo) { plat_fps = 60; a60 = 0; } suma = 0; tramo = tarde = 0; } }
+    if (plat_fps != antes_fps) { eglSwapInterval(0, plat_fps == 30 ? 2 : 1); registro("[ritmo] a %d fps\n", plat_fps); } // un cuadro cada uno o dos refrescos
+    antes = t; vglSwapBuffers(GL_FALSE); libre = sceKernelGetSystemTimeWide();
+}
+void plat_muestra() { vuelcaD = false; if (guion) for (auto& p : pasos) if (p.c == cuadro) { if (p.q == "foto") captura(ruta_datos + "/" + p.a.substr(p.a.rfind('/') + 1) + ".rgba"), registro("[foto] %s\n", p.a.c_str()); else if (p.q == "arbol") vuelca((ruta_datos + "/arbol.txt").c_str()); else if (p.q == "ordenes") vuelcaD = true; else if (p.q == "fin") cerrado = true; } cuadro++; ritmo(); }
 // datos.paq: todos los datos en un archivo (tools/datos/paquete.py). Se desempaqueta una vez, se comprueba y se borra; si falla, se conserva para reintentar
 static bool desempaca()
 {

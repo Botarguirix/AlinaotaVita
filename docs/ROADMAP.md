@@ -12,7 +12,7 @@ Actualizado: 25-12-2026. **Menú, mapa y primer combate funcionan en la Vita rea
 | H2 · Primer combate en la consola | Menú, mapa y un turno en la Vita | ✅ hecho (24-12) |
 | H3 · Fluidez | 60 fps en mapa, combate y menús, a 333/111 | ✅ en menú, dificultad, mapa y combate (25-12). Quedan el cartel del tutorial (52), los cambios de pantalla (44–56) y las pantallas sin medir: tienda, descanso, jefes |
 | H4 · Juego entero en PC y Vita3K | Tutorial, eventos, tienda, jefes, 3 arenas, final, guardar y continuar, idiomas | 🖥️ recorrido hasta el final, guardar/continuar, los tres campeones y el jefe secreto vencidos peleando (PC), las ocho clases peleando en la primera arena (PC) |
-| H5 · Juego entero en la Vita | Una partida completa sin cierres, sonido oído, suspender y volver | ⬜ |
+| H5 · Juego entero en la Vita | Una partida completa sin cierres, sonido oído, suspender y volver | 🟡 28-12: partida entera con el robot en la Vita 79, sin cierres. ⬜ a mano, sonido oído, suspender |
 | H6 · Extras | Táctil, menú MODS con fuentes y tamaño de texto, logros | ✅ MODS visto en la Vita; 🖥️ logros en MODS y toque; ⬜ toque con el dedo, tamaño de texto (en espera de que el usuario diga si se lee bien) |
 | H7 · Publicar | Convertidor en PC, icono y LiveArea | ⬜ |
 
@@ -21,7 +21,7 @@ Actualizado: 25-12-2026. **Menú, mapa y primer combate funcionan en la Vita rea
 |---|---|
 | RAM < 381 MiB y VRAM < 112 MiB, anotadas en cada build | ✅ VRAM 69 MiB; quedan 136 MiB de RAM libres |
 | Sonido < 1 ms por cuadro | ✅ 0,31 ms |
-| 60 fps fijos con tiempo real entre cuadros | 🟡 sí en menú, mapa y combate; no en tutorial ni cambios de pantalla |
+| 60 fps, o 30 fijos cuando no llega (usuario, 28-12) | ✅ menú a 60; combate a 30 (30,0 de media en la Vita 75) |
 | Registro con [CPU-bound] / [GPU-bound] y la causa | ✅ |
 | Carga por núcleo anotada; usar el cuarto núcleo | 🟡 anotada (39/3/1/20 %); el juego va casi en un solo núcleo, que de momento le sobra |
 | Precisión de los sombreadores (lowp/mediump) elegida a propósito | ⬜ todo en mediump |
@@ -48,7 +48,7 @@ Botón LOGROS en el menú principal; sin botones de Discord y Steam. Atajos exac
 
 ## Decisiones del usuario (24-12-2026)
 - Ruta A aprobada: [VIABILIDAD](VIABILIDAD.md)
-- 60 fps fijos
+- 60 fps mientras llegue; 30 fijos cuando la carga aprieta
 - Descargas aprobadas: .NET SDK, ilspycmd, UnityPy y fsb5
 
 ## Fase 0 — Estudio
@@ -145,3 +145,13 @@ Sonido: se mide en % de un núcleo, porque trabaja a ritmo fijo; dividirlo por l
 - `tools/robots.sh "1 2 3 4" 7000` juega solo (`FACIL=9` salta combates, `IDIOMA=34` español)
 - `tools/datos/convierte.py img|son` convierte · después `letras.py` y `empaqueta.py` · `tools/datos/comprueba.py` revisa los datos de escenas
 - El programa de prueba lleva código derivado del juego: no publicarlo.
+
+## Partida completa con robot en la Vita (28-12-2026)
+
+- ✅ Vita 79, 333/111: de partida nueva al tercer campeón vencido y vuelta a empezar. Sin cierres ni excepciones; en total unos 220.000 cuadros.
+- Con ayudas: combates normales saltados, enemigos con 1 de vida y Alina curada. Solo el primer campeón (arañas) lo venció el robot; los otros dos se forzaron a los 9000 cuadros porque no les acertaba. El jefe secreto no se peleó.
+- Fluidez antes del cambio: en combate 35–58 fps (media 49). Con el cambio: 60 en menú y 30 en combate.
+- Memoria: VRAM máxima 75 MiB. Núcleos en combate a 30: hasta 53/21/18/29 %; a 60 el primero llegaba al 99 %.
+- Audio: media 0,46 ms por cuadro de 1/60; ⬜ en 12 de 661 tramos pasó de 1 ms (máximo 1,5).
+- ⬜ `vita-elf-create` se cae (0xC0000374) según cómo quede colocado el programa; se enlaza con `--sort-section=alignment`. Si vuelve a pasar, cambiar el orden de enlazado.
+

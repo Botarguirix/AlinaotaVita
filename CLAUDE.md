@@ -10,7 +10,7 @@ Retomar: [docs/CHECKPOINT.md](docs/CHECKPOINT.md) · Estado: [docs/ROADMAP.md](d
 
 ## Reglas propias
 - **Ruta aprobada (24-12-2026):** traducir el C# a C++ + motor propio compatible, dibujo con vitaGL.
-- Objetivo: **60 fps fijos** (elegido por el usuario). No bajarlo sin enseñarle medidas de la Vita y preguntarle.
+- Objetivo (usuario, 28-12-2026): **60 fps mientras la Vita llegue; cuando la carga aprieta, 30 fijos** (lo hace solo `plataforma/vita.cpp`).
 - **Vita3K siempre en carpeta propia:** `work/vita3k/` (emulador, `fs` y configuración). No usar ni modificar la de otro proyecto.
 - Vita3K comprueba que el juego se comporta bien; **no mide rendimiento**. Nada «funciona» hasta verlo en la Vita.
 - La carpeta del juego en Steam es de solo lectura. Las pruebas usan una copia en `work/`.
