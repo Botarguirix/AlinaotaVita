@@ -10,7 +10,7 @@
 
 **Qué es:** port nativo de *Alina of the Arena* para PS Vita. No es un emulador: el código C# del juego se traduce a C++ en tu PC, desde tu propia copia, y corre sobre un motor propio con vitaGL.
 
-**[Versión 1.0.0](https://github.com/Botarguirix/AlinaotaVita/releases/tag/v1.0.0)** · Trae el generador, sin VPK: [genéralo con tu copia](#generar-tu-vpk) · Title ID `ALIN00001` · Estado: menú, mapa y primer combate vistos en la consola; el juego completo todavía no se ha jugado en ella. Detalle en la [hoja de ruta](docs/ROADMAP.md).
+**[Versión 1.0.1](https://github.com/Botarguirix/AlinaotaVita/releases/tag/v1.0.1)** · Trae el generador, sin VPK: [genéralo con tu copia](#generar-tu-vpk) · Title ID `ALIN00001` · 60 fps en menús y 30 fijos cuando la carga aprieta (combates). Estado: en la consola un robot de pruebas, con ayudas, recorrió la partida entera sin cierres; a mano todavía no se ha jugado completa. Detalle en la [hoja de ruta](docs/ROADMAP.md).
 
 ### 🤖 Proyecto 100 % "vibecoded"
 Todo (código, herramientas, pruebas y documentación) lo escribió una IA. El usuario dirige, prueba en la Vita real y da su opinión. Puede haber errores que nadie ha revisado a mano.
@@ -52,7 +52,7 @@ No hay VPK para descargar: lleva código traducido del juego, así que cada uno 
 | Python 3 y Pillow (`pip install pillow`) | https://python.org |
 | ninja, en `C:\msys64` (`pacman -S mingw-w64-ucrt-x86_64-ninja`) | https://www.msys2.org |
 
-Descarga `alina-generador-vpk-1.0.0.zip` de la [versión 1.0.0](https://github.com/Botarguirix/AlinaotaVita/releases/tag/v1.0.0), descomprímelo, abre Git Bash en esa carpeta y ejecuta, con la ruta de tu juego:
+Descarga `alina-generador-vpk-1.0.1.zip` de la [versión 1.0.1](https://github.com/Botarguirix/AlinaotaVita/releases/tag/v1.0.1), descomprímelo, abre Git Bash en esa carpeta y ejecuta, con la ruta de tu juego:
 
 ```bash
 bash genera_vpk.sh "C:/Program Files (x86)/Steam/steamapps/common/Alina of the Arena"
@@ -98,7 +98,7 @@ Autores de *Alina of the Arena* · VitaSDK · vitaGL (Rinnegatamante) · Vita3K 
 
 **What it is:** a native PS Vita port of *Alina of the Arena*. Not an emulator: the game's C# code is translated to C++ on your PC, from your own copy, and runs on a custom engine using vitaGL.
 
-**Version 1.0.0.** The release ships the VPK generator only, no VPK. Menu, map and first fight were seen running on real hardware; the full game has not been played on the console yet. See the [roadmap](docs/ROADMAP.md) (Spanish).
+**Version 1.0.1.** The release ships the VPK generator only, no VPK. 60 fps in menus, locked 30 when the load is heavy (fights). On real hardware a test robot, with cheats, got through a whole run without crashes; nobody has played it through by hand yet. See the [roadmap](docs/ROADMAP.md) (Spanish).
 
 **100% vibecoded:** all code, tools, tests and docs were written by AI — **Claude Opus 5.6** (main model) and **Claude Sonnet 5.6** (part of the session work), both by Anthropic, using Claude Code. The user directs, tests on real hardware and gives feedback. Expect bugs nobody has reviewed by hand.
 
